@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "package": "@iching/core",
+  "version": "0.2.0",
+  "source": {
+    "repository": "fortune-algo",
+    "commit": "82314b9afcf7bc7dfdaa97c55e70437811a8a4a4",
+    "path": "open/core",
+    "dirty": false
+  },
+  "tree": {
+    "algorithm": "sha256",
+    "digest": "66e3a623b056500a30eae589713ac6bb4fcea3ae49414dd15265aba76aff6bd7"
+  }
+}

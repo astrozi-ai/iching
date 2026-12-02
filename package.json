@@ -6,14 +6,14 @@
     "packages/*"
   ],
   "scripts": {
-    "typecheck": "tsc -b packages/core",
-    "test": "bun test",
-    "check": "bun run typecheck && bun run test",
-    "changeset": "changeset"
+    "check:source": "bun scripts/check-source.ts",
+    "build": "tsc -p packages/core/tsconfig.build.json",
+    "test": "bun test --path-ignore-patterns='**/dist/**'",
+    "check": "bun run check:source && bun run build && bun run test"
   },
   "devDependencies": {
-    "@changesets/cli": "2.29.7",
     "@types/bun": "1.3.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "tzdata": "1.0.52"
   }
 }
