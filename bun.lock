@@ -15,10 +15,10 @@
       "version": "0.2.0",
       "dependencies": {
         "timezonecomplete": "5.15.1",
-        "tyme4ts": "1.5.5",
+        "tyme4ts": "1.5.6",
       },
       "peerDependencies": {
-        "zod": "^3.25.0 || ^4.0.0",
+        "zod": "^4.6.0",
       },
     },
   },
@@ -37,7 +37,7 @@
 
     "timezonecomplete": ["timezonecomplete@5.15.1", "", { "dependencies": { "tzdata": "1.0.49" } }, "sha512-sOWaPGWg151fJ0y/Ezlnu/pY0+YKKDEp4hu6+BFDXJJGV/11E71yqGuUKems9NJJSlcHjqJkhA+uZhY2PAz56A=="],
 
-    "tyme4ts": ["tyme4ts@1.5.5", "", {}, "sha512-L7IbikA86ZepYyjyOCopBVsN4ITgPRqyI6eOaUhkfyEb9onHDEDc4zHIcADMS3dVSC3p+NvjDyx4noO+SwsjTQ=="],
+    "tyme4ts": ["tyme4ts@1.5.6", "", {}, "sha512-duqoMhKeqTta5/e62fz6Vov1mulM6QLhbpkTvsUBF185zjfyxlmoxLaCrp94p66Q7w72yqE3RSO/7GnCY3pyLA=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
