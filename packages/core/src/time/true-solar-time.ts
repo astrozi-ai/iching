@@ -20,7 +20,7 @@ export const sourceRef = Object.freeze({
     primary:
       "NOAA Global Monitoring Laboratory, Solar Calculator spreadsheet `NOAA_Solar_Calculations_day.xls`, " +
       "https://gml.noaa.gov/grad/solcalc/NOAA_Solar_Calculations_day.xls（取用 2026-11-09，" +
-      "sha256 1def11406d4548aba852aa303d9c9ac35f0896f55eeaeb6cc9b7bef4a1b90a99），" +
+      "摘要不随公开副本附带，可按上列网址下载核对），" +
       "Calculations 表单元格 I2（太阳几何平黄经）、J2（平近点角）、K2（轨道偏心率）、Q2（平黄赤交角）、" +
       "R2（章动修正后的黄赤交角）、U2（var y）、V2（均时差，分钟）",
     secondary:
