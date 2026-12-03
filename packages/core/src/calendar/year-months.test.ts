@@ -2,7 +2,7 @@
  * 年干支与流月：对照 astrozi-ai/bazi `packages/bazi/src/paipan/__tests__/fixtures/synthetic/paipan.golden.json`
  * 与 AstroZi `packages/shared/src/domain/bazi/paipan/year-ganzhi.ts`（甲子 = 1984）给出的值。
  */
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { type MonthPillar, monthPillarsOf, yearGanZhiOf } from "./index.ts";
 
 const text = ({ stem, branch }: { stem: string; branch: string }) => `${stem}${branch}`;

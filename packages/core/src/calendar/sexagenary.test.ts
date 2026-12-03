@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import type { WallClockTime } from "../time/birth-instant.ts";
 import { BEIJING_NOON, clockLabel, SHANGHAI_DST_NOON_AS_BEIJING } from "./__tests__/fixtures/synthetic/sexagenary.ts";
 import { assertGregorianClock, childLimitOf, fourPillarsOf, type GanZhi } from "./sexagenary.ts";

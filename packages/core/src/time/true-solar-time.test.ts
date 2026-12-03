@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { BirthInputError } from "./birth-input-error.ts";
 import { LONGITUDE_CHECK_MOMENT, NOAA_V2_MOMENT, PYEPHEM_REFERENCE } from "./__tests__/fixtures/synthetic/true-solar-time.ts";
 import { equationOfTimeSeconds, solarClockOf } from "./true-solar-time.ts";

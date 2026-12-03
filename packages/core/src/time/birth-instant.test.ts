@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { BirthInputError } from "./birth-input-error.ts";
 import { resolveBirthInstant, type WallClockTime } from "./birth-instant.ts";
 

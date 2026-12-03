@@ -1,4 +1,4 @@
-import { z } from "zod/v3";
+import { z } from "zod";
 
 // ===== 计算约定 =====
 
@@ -40,11 +40,12 @@ export const qiyunMethodSchema = z.enum([
 const ianaTimezone = {
   /** IANA 时区名，例如 `Asia/Shanghai`。 */
   timezone: z.string().regex(/^[A-Za-z]+(?:[_+-][A-Za-z0-9]+)*(?:\/[A-Za-z0-9]+(?:[_+-][A-Za-z0-9]+)*)+$/, {
-    message: "timezone must be an IANA zone name such as 'Asia/Shanghai'",
+    error: "timezone must be an IANA zone name such as 'Asia/Shanghai'",
   }),
 };
 
-const offsetMinutesSchema = z.number().int().safe();
+// zod 4 `.int()` already rejects unsafe integers; the explicit bounds keep them in the projected JSON Schema.
+const offsetMinutesSchema = z.number().int().min(Number.MIN_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER);
 const fixedOffsets = {
   utcOffsetMinutes: offsetMinutesSchema,
   standardOffsetMinutes: offsetMinutesSchema,

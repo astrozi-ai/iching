@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { BirthInputError } from "../time/birth-input-error.ts";
 import { lunarLabelOf, monthsOf, shichenOf, toGregorianBirth, type BirthInput } from "./birth-input.ts";
 

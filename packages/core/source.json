@@ -4,12 +4,12 @@
   "version": "0.2.0",
   "source": {
     "repository": "fortune-algo",
-    "commit": "6c4d44690538b2e93ed136e23a63fdf35bafe1f5",
+    "commit": "267f1f16f89f5a39782728a0cbb796d2e1a01b1a",
     "path": "open/core",
     "dirty": false
   },
   "tree": {
     "algorithm": "sha256",
-    "digest": "5a914bd62deb6f116ec96237f9dc2601255dfdddb25ec643bbc69b80d09a12c4"
+    "digest": "e64e7f90b4258db874a8f8b1c13e2280e7a16ed0bb157d5ce6ef94d254c72578"
   }
 }

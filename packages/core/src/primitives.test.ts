@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   BRANCHES, ELEMENTS, STEMS, YANG_BRANCHES, YANG_STEMS,
   stemYinYang, branchYinYang, ELEMENT_GENERATES, ELEMENT_CONTROLS,
