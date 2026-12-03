@@ -87,7 +87,7 @@ type QiyunMethod = z.infer<typeof qiyunMethodSchema>;
  * school manifests read it instead of keeping their own lists. The engine takes Gregorian
  * input only (a lunar date is converted by the Host, once, before the chart). 日柱、时柱 read the
  * birthplace standard clock (`none`) or its true solar clock, longitude only or longitude plus the
- * equation of time (`author_guidance: AstroZi, 2026-11-09`, #63 裁定 1, https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6731954492); 起运 comes from tyme4ts
+ * equation of time (`author_guidance: AstroZi, 2026-11-09`, fortune-algo #63 裁定 1（评论 6731954492）); 起运 comes from tyme4ts
  * `ChildLimit`. Day boundary has two implemented choices, both tyme4ts providers:
  * `zi-hour-23` (子初换日) and `late-zi-same-day` (子初不换日,
  * `author_guidance: AstroZi, 2026-11-08`「用户可调整，子初是否换日」).

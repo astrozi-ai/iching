@@ -3,9 +3,9 @@
  *
  * 规则出处：
  * - 日柱、时柱用出生地真太阳时（UTC＋经度修正＋均时差）；年柱、月柱、起运照旧拿真实时刻和节气时刻做
- *   绝对比较：`author_guidance: AstroZi, 2026-11-09`（#63 裁定 1，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6731954492）。
+ *   绝对比较：`author_guidance: AstroZi, 2026-11-09`（fortune-algo #63 裁定 1（评论 6731954492））。
  * - 均时差逐项照 NOAA Solar Calculator 试算表实现（含 R2 章动修正），见 `sourceRef`：
- *   `author_guidance: AstroZi, 2026-11-09`（「三件照建議」，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6734103307）。
+ *   `author_guidance: AstroZi, 2026-11-09`（「三件照建議」，fortune-algo #63（评论 6734103307））。
  *
  * 经度修正以格林威治子午线为基准（东经为正，每度 240 秒），不以时区的中央子午线为基准，所以时区只决定
  * 钟点换哪个真实时刻，不影响太阳钟面。快照只存整数秒：不同 JS 引擎的 `Math.sin`／`Math.tan` 末位可能不同，
@@ -28,8 +28,8 @@ export const sourceRef = Object.freeze({
     verification: "docs/researches/20261109-true-solar-time-eot-reference.md（PyEphem 参考值与脚本）",
   }),
   ruling: Object.freeze({
-    authorRulings: "author_guidance: AstroZi, 2026-11-09（#63 裁定 1–4，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6731954492）",
-    noaaFormula: "author_guidance: AstroZi, 2026-11-09（「三件照建議」：NOAA 逐项实现、含 R2，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6734103307）",
+    authorRulings: "author_guidance: AstroZi, 2026-11-09（fortune-algo #63 裁定 1–4（评论 6731954492））",
+    noaaFormula: "author_guidance: AstroZi, 2026-11-09（「三件照建議」：NOAA 逐项实现、含 R2，fortune-algo #63（评论 6734103307））",
   }),
 });
 

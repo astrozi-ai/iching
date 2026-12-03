@@ -4,7 +4,7 @@
  * 规则出处（自 @iching/bazi `chart/FourPillarsCalculator.ts`、`chart/MajorPeriodCalculator.ts` 原样迁入，地基方案阶段 2）：
  * - 年柱、月柱、起运按真实时刻和节气时刻做绝对比较；日柱、时柱读出生地标准时间或真太阳时钟面，且必须取自同一钟面
  *   （时干由日干推出）：`author_guidance: AstroZi, 2026-11-08`（Q1「C」）；`author_guidance: AstroZi, 2026-11-09`
- *   （#63 裁定 1，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6731954492）。
+ *   （fortune-algo #63 裁定 1（评论 6731954492））。
  * - 子初换日两档都是 tyme4ts 的 provider：`zi-hour-23` 是 `LunarHour` 自带的默认 provider，`late-zi-same-day`
  *   每次新建 `LunarSect2EightCharProvider`（`author_guidance: AstroZi, 2026-11-08`「用户可调整，子初是否换日」）。
  *   不给 `LunarHour.provider` 赋值：它是进程级状态，并发排盘会互相串档。

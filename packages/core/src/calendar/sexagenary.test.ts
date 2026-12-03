@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { WallClockTime } from "../time/birth-instant.ts";
+import { BEIJING_NOON, clockLabel, SHANGHAI_DST_NOON_AS_BEIJING } from "./__tests__/fixtures/synthetic/sexagenary.ts";
 import { assertGregorianClock, childLimitOf, fourPillarsOf, type GanZhi } from "./sexagenary.ts";
 
 function clock(year: number, month: number, day: number, hour: number, minute = 0, second = 0): WallClockTime {
@@ -9,8 +10,8 @@ function clock(year: number, month: number, day: number, hour: number, minute = 
 const text = ({ stem, branch }: GanZhi) => `${stem}${branch}`;
 
 describe("Given a birth moment When its four pillars are read", () => {
-  it("Then 1990-07-02 12:00 Beijing is 庚午 壬午 戊辰 戊午", () => {
-    const noon = clock(1990, 7, 2, 12);
+  it(`Then ${clockLabel(BEIJING_NOON)} Beijing is 庚午 壬午 戊辰 戊午`, () => {
+    const noon = BEIJING_NOON;
     const pillars = fourPillarsOf(noon, noon, "zi-hour-23");
     expect([pillars.year, pillars.month, pillars.day, pillars.hour].map(text)).toEqual(["庚午", "壬午", "戊辰", "戊午"]);
   });
@@ -55,20 +56,20 @@ describe("Given a birth moment When its four pillars are read", () => {
 });
 
 describe("Given a birth moment and a gender When 起运 is read", () => {
-  // 上海 1990-07-02 12:00 处于夏令时，真实时刻写成北京时间是 11:00；@iching/bazi 的同一例给 startAgeExact 1.7524。
-  it("Then a 庚午 (yang) year male born 1990-07-02 11:00 Beijing runs forward, 1 year 9 months 0 days 56 minutes", () => {
-    const limit = childLimitOf(clock(1990, 7, 2, 11), "male");
+  // SHANGHAI_DST_NOON_AS_BEIJING: 夏令时下的上海正午写成北京时间；@iching/bazi 的同一例给 startAgeExact 1.7524。
+  it(`Then a 庚午 (yang) year male born ${clockLabel(SHANGHAI_DST_NOON_AS_BEIJING)} Beijing runs forward, 1 year 9 months 0 days 56 minutes`, () => {
+    const limit = childLimitOf(SHANGHAI_DST_NOON_AS_BEIJING, "male");
     expect(limit.forward).toBe(true);
     expect([limit.years, limit.months, limit.days, limit.hours, limit.minutes]).toEqual([1, 9, 0, 0, 56]);
-    expect(limit.startTime).toEqual(clock(1990, 7, 2, 11));
+    expect(limit.startTime).toEqual(SHANGHAI_DST_NOON_AS_BEIJING);
   });
 
   it("Then the same birth for a female runs backward", () => {
-    expect(childLimitOf(clock(1990, 7, 2, 11), "female").forward).toBe(false);
+    expect(childLimitOf(SHANGHAI_DST_NOON_AS_BEIJING, "female").forward).toBe(false);
   });
 
   it("Then the end time lies after the start time by the counted span", () => {
-    const { startTime, endTime } = childLimitOf(clock(1990, 7, 2, 11), "male");
+    const { startTime, endTime } = childLimitOf(SHANGHAI_DST_NOON_AS_BEIJING, "male");
     const millis = (time: WallClockTime) =>
       Date.UTC(time.year, time.month - 1, time.day, time.hour, time.minute, time.second);
     const years = (millis(endTime) - millis(startTime)) / (365.2422 * 86_400_000);

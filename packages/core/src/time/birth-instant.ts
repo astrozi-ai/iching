@@ -7,7 +7,7 @@
  *   `author_guidance: AstroZi, 2026-11-08`（Q1「C」）；统一方案第 1 节「历法」一行 `author_guidance: AstroZi, 2026-11-06`。
  * - 夏令时要扣，并且要标签：`author_guidance: AstroZi, 2026-11-08`（Q3「要扣，并且要标签夏令时」，作者选 (iii)）。
  * - 真太阳时两档从真实时刻换算（`true-solar-time.ts`），负夏令时在这两档放宽：真实时刻由时区库的总偏移得出，
- *   标准时间不进日柱、时柱。`none` 档照旧拒收：`author_guidance: AstroZi, 2026-11-09`（#63 裁定 2，https://github.com/Ancienttwo/fortune-algo/issues/63#issuecomment-6731954492）。
+ *   标准时间不进日柱、时柱。`none` 档照旧拒收：`author_guidance: AstroZi, 2026-11-09`（fortune-algo #63 裁定 2（评论 6731954492））。
  *
  * IANA 路径只读宿主交给 `timezonecomplete` 的时区数据。固定偏移由宿主提供，utc 定真实时刻，
  * standard 定出生地标准时间（author_guidance: AstroZi, 2026-11-25，#262）。
