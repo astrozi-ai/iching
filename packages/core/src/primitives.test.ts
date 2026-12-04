@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   BRANCHES, ELEMENTS, STEMS, YANG_BRANCHES, YANG_STEMS,
   stemYinYang, branchYinYang, ELEMENT_GENERATES, ELEMENT_CONTROLS,
-  generates, generatedBy, controls, controlledBy,
+  generates, generatedBy, controls, controlledBy, elementImagery, ELEMENT_IMAGERY_SOURCE,
   type BranchName, type ElementName, type StemName,
 } from "./index.ts";
 
@@ -40,5 +40,23 @@ describe("五行生克（第二章二）", () => {
       expect(generates(generatedBy(element), element)).toBe(true);
       expect(controls(controlledBy(element), element)).toBe(true);
     }
+  });
+});
+
+describe("五行类象（第二章三）", () => {
+  test("Given 每个五行 When 查类象 Then 方位、季节各不相同，职业非空", () => {
+    const rows = ALL_ELEMENTS.map((element) => elementImagery(element));
+    expect(new Set(rows.map((row) => row.direction)).size).toBe(5);
+    expect(new Set(rows.map((row) => row.season)).size).toBe(5);
+    for (const row of rows) expect(row.occupations.length).toBeGreaterThan(0);
+  });
+
+  test("Given 土 When 查类象 Then 方位为中、季节为四季（书表原字，不另造西南）", () => {
+    expect(elementImagery("土")).toEqual({ direction: "中", season: "四季", occupations: ["地产", "建材", "医药"] });
+  });
+
+  test("出处指向第二章三，并声明上游无对应物", () => {
+    expect(ELEMENT_IMAGERY_SOURCE.locator).toBe("第二章三");
+    expect(ELEMENT_IMAGERY_SOURCE.upstream.kind).toBe("no_upstream");
   });
 });

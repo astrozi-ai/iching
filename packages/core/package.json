@@ -1,6 +1,6 @@
 {
   "name": "@iching/core",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Shared primitives for Chinese metaphysics: stems and branches (干支), five phases (五行), calendar and four pillars, birth moments and true solar time.",
   "keywords": [
     "chinese-calendar",
