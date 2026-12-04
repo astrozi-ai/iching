@@ -11,7 +11,7 @@
  * - `isLeapMonth` 可省：农历省略时抛 `LEAP_MONTH_REQUIRED`（上游无此码）；公历省略等同 false。
  */
 import { LunarDay, LunarYear, SolarDay, SolarTime, SolarYear } from "tyme4ts";
-import type { GenderType } from "../core-types.ts";
+import type { BranchName, GenderType } from "../core-types.ts";
 import { BirthInputError } from "../time/birth-input-error.ts";
 
 export type BirthCalendar = "gregorian" | "chinese-lunar";
@@ -137,8 +137,13 @@ export function monthsOf(calendar: BirthCalendar, year: number): CalendarMonth[]
   }));
 }
 
+/** The branch of the 时辰 an hour falls in (23:00 and 00:00 are both 子), from tyme4ts. */
+export function hourBranchOf(hour: number): BranchName {
+  requireInteger(hour, 0, 23, "时");
+  return SolarTime.fromYmdHms(2000, 1, 1, hour, 0, 0).getLunarHour().getSixtyCycle().getEarthBranch().getName() as BranchName;
+}
+
 /** The 时辰 an hour falls in (23:00 and 00:00 are both 子时), from tyme4ts. */
 export function shichenOf(hour: number): string {
-  requireInteger(hour, 0, 23, "时");
-  return `${SolarTime.fromYmdHms(2000, 1, 1, hour, 0, 0).getLunarHour().getSixtyCycle().getEarthBranch().getName()}时`;
+  return `${hourBranchOf(hour)}时`;
 }

@@ -80,7 +80,7 @@ export const calculationConventionsSchema: z.ZodType<CalculationConventions> = z
 ]);
 type Calendar = z.infer<typeof calendarSchema>;
 type TrueSolarTimePolicy = z.infer<typeof trueSolarTimePolicySchema>;
-type DayBoundaryRule = z.infer<typeof dayBoundaryRuleSchema>;
+export type DayBoundaryRule = z.infer<typeof dayBoundaryRuleSchema>;
 type QiyunMethod = z.infer<typeof qiyunMethodSchema>;
 
 /**

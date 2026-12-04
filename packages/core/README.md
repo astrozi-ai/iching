@@ -32,15 +32,15 @@ import { resolveBirthInstant, solarClockOf, wallClockAt } from "@iching/core/tim
 STEM_ELEMENTS["甲"]; // "木"
 generates("木", "火"); // true
 
-// Synthetic input, not a real person: 2000-01-01 12:00 at UTC+8, longitude 114.17° E.
-// 合成输入，不是真人：2000-01-01 12:00，UTC+8，东经 114.17°。
+// Synthetic input, not a real person: noon on 1 January 2000 at UTC+8, longitude 114.17° E.
+// 合成输入，不是真人：2000年1月1日正午，UTC+8，东经 114.17°。
 const clock = { year: 2000, month: 1, day: 1, hour: 12, minute: 0, second: 0 };
 const zone = { utcOffsetMinutes: 480, standardOffsetMinutes: 480 };
 const policy = "longitude-and-equation-of-time";
 
 const birth = resolveBirthInstant(clock, zone, policy);
 const solar = solarClockOf(birth.utcMillis, policy, 114.17)!;
-// solar.solarTime: 2000-01-01 11:33:32
+// solar.solarTime: { year: 2000, month: 1, day: 1, hour: 11, minute: 33, second: 32 }
 
 // Year and month pillars compare the real instant with the solar terms (written as UTC+8);
 // day and hour pillars read the birthplace clock, here the true solar clock.
@@ -58,7 +58,7 @@ const limit = childLimitOf(beijing, "female");
 | Entry point · 入口 | What it holds · 内容 |
 | --- | --- |
 | `@iching/core` | `STEMS`, `BRANCHES`, `ELEMENTS`, stem and branch elements, yin and yang, the five-phase cycles (`generates`, `controls`, `generatedBy`, `controlledBy`), the source-reference types (`TableSourceRef`), and the zod schemas for calculation conventions with `IMPLEMENTED_CALCULATION_CONVENTIONS`. 干支、五行、阴阳、五行生克、出处类型、计算约定的 zod schema |
-| `@iching/core/calendar` | `fourPillarsOf`, `childLimitOf` (起运), `yearGanZhiOf`, `monthPillarsOf`, `SOLAR_TERMS`, `solarTermOf`, lunar input (`toGregorianBirth`, `lunarLabelOf`, `monthsOf`, `shichenOf`). 四柱、起运、年干支、流月、节气、农历输入 |
+| `@iching/core/calendar` | `fourPillarsOf`, `childLimitOf` (起运), `yearGanZhiOf`, `monthPillarsOf`, `SOLAR_TERMS`, `solarTermOf`, lunar input (`toGregorianBirth`, `lunarLabelOf`, `monthsOf`, `shichenOf`, `hourBranchOf`), the lunar date of a clock (`lunarDateOf`). 四柱、起运、年干支、流月、节气、农历输入、钟面所在农历日 |
 | `@iching/core/time` | `initTimezoneData`, `resolveBirthInstant` (wall clock plus IANA zone or fixed offsets to the real instant, with daylight saving deducted and recorded), `solarClockOf` and `equationOfTimeSeconds` (true solar time), `wallClockAt`. 出生钟点换真实时刻（扣夏令时并记录）、真太阳时 |
 
 Invalid birth input throws `BirthInputError` with a code such as `INVALID_BIRTH_TIMEZONE`, `LONGITUDE_REQUIRED` or `NEGATIVE_DST_UNSUPPORTED`. Nothing is guessed or rounded to the nearest valid value.
