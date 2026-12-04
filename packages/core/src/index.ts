@@ -13,4 +13,4 @@ export {
   calculationConventionsSchema,
   IMPLEMENTED_CALCULATION_CONVENTIONS,
 } from "./conventions.ts";
-export type { BirthTimezone, CalculationConventions, ImplementedDayBoundaryRule, ImplementedTrueSolarTimePolicy } from "./conventions.ts";
+export type { BirthTimezone, CalculationConventions, DayBoundaryRule, ImplementedDayBoundaryRule, ImplementedTrueSolarTimePolicy } from "./conventions.ts";

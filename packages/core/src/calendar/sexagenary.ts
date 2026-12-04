@@ -55,7 +55,8 @@ function wallClockOf(time: SolarTime): WallClockTime {
   };
 }
 
-function ganZhiOf(cycle: SixtyCycle): GanZhi {
+/** tyme4ts 的一个干支读成 `GanZhi`（包内共用，不从入口导出）。 */
+export function ganZhiOf(cycle: SixtyCycle): GanZhi {
   return {
     stem: cycle.getHeavenStem().getName() as StemName,
     branch: cycle.getEarthBranch().getName() as BranchName,
