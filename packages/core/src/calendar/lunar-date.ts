@@ -14,16 +14,16 @@ import { type GanZhi, ganZhiOf } from "./sexagenary.ts";
 
 /** 一个钟面读成的农历日。 */
 export interface LunarDate {
-  /** 农历年（正月初一换年）。 */
-  year: number;
-  /** 农历月份 1-12；闰月写它所闰的月份。 */
-  month: number;
-  isLeapMonth: boolean;
-  day: number;
-  /** 紧接这个月的下一个农历月的月份：闰四月的下一个月是五月；下一个月若是闰月，写它所闰的月份（1990 年五月的下一个月是闰五月，写 5）。 */
-  nextMonth: number;
-  /** 农历年的干支。 */
-  yearGanZhi: GanZhi;
+	/** 农历年（正月初一换年）。 */
+	year: number;
+	/** 农历月份 1-12；闰月写它所闰的月份。 */
+	month: number;
+	isLeapMonth: boolean;
+	day: number;
+	/** 紧接这个月的下一个农历月的月份：闰四月的下一个月是五月；下一个月若是闰月，写它所闰的月份（1990 年五月的下一个月是闰五月，写 5）。 */
+	nextMonth: number;
+	/** 农历年的干支。 */
+	yearGanZhi: GanZhi;
 }
 
 /**
@@ -31,16 +31,17 @@ export interface LunarDate {
  * `dayBoundaryRule` 只决定 23 点那一个钟头读当日还是次日。
  */
 export function lunarDateOf(clock: WallClockTime, dayBoundaryRule: DayBoundaryRule): LunarDate {
-  const calendarDay = SolarDay.fromYmd(clock.year, clock.month, clock.day);
-  const readDay = dayBoundaryRule === "zi-hour-23" && clock.hour === 23 ? calendarDay.next(1) : calendarDay;
-  const lunarDay = readDay.getLunarDay();
-  const lunarMonth = lunarDay.getLunarMonth();
-  return {
-    year: lunarMonth.getLunarYear().getYear(),
-    month: lunarMonth.getMonth(),
-    isLeapMonth: lunarMonth.isLeap(),
-    day: lunarDay.getDay(),
-    nextMonth: lunarMonth.next(1).getMonth(),
-    yearGanZhi: ganZhiOf(lunarMonth.getLunarYear().getSixtyCycle()),
-  };
+	const calendarDay = SolarDay.fromYmd(clock.year, clock.month, clock.day);
+	const readDay =
+		dayBoundaryRule === "zi-hour-23" && clock.hour === 23 ? calendarDay.next(1) : calendarDay;
+	const lunarDay = readDay.getLunarDay();
+	const lunarMonth = lunarDay.getLunarMonth();
+	return {
+		year: lunarMonth.getLunarYear().getYear(),
+		month: lunarMonth.getMonth(),
+		isLeapMonth: lunarMonth.isLeap(),
+		day: lunarDay.getDay(),
+		nextMonth: lunarMonth.next(1).getMonth(),
+		yearGanZhi: ganZhiOf(lunarMonth.getLunarYear().getSixtyCycle()),
+	};
 }

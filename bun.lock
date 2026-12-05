@@ -15,7 +15,7 @@
     },
     "packages/core": {
       "name": "@iching/core",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "timezonecomplete": "5.15.1",
         "tyme4ts": "1.5.6",

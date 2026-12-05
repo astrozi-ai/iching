@@ -9,18 +9,18 @@ export type StemName = "甲" | "乙" | "丙" | "丁" | "戊" | "己" | "庚" | "
 
 /** 地支. Upstream `types/index.ts:13-25`. */
 export type BranchName =
-  | "子"
-  | "丑"
-  | "寅"
-  | "卯"
-  | "辰"
-  | "巳"
-  | "午"
-  | "未"
-  | "申"
-  | "酉"
-  | "戌"
-  | "亥";
+	| "子"
+	| "丑"
+	| "寅"
+	| "卯"
+	| "辰"
+	| "巳"
+	| "午"
+	| "未"
+	| "申"
+	| "酉"
+	| "戌"
+	| "亥";
 
 /** 五行. Upstream `types/index.ts:26`. */
 export type ElementName = "木" | "火" | "土" | "金" | "水";

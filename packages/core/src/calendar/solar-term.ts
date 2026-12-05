@@ -14,30 +14,30 @@ import type { WallClockTime } from "../time/birth-instant.ts";
 
 /** 二十四节气，tyme4ts 的顺序：冬至为 0。 */
 export const SOLAR_TERMS = [
-  "冬至",
-  "小寒",
-  "大寒",
-  "立春",
-  "雨水",
-  "惊蛰",
-  "春分",
-  "清明",
-  "谷雨",
-  "立夏",
-  "小满",
-  "芒种",
-  "夏至",
-  "小暑",
-  "大暑",
-  "立秋",
-  "处暑",
-  "白露",
-  "秋分",
-  "寒露",
-  "霜降",
-  "立冬",
-  "小雪",
-  "大雪",
+	"冬至",
+	"小寒",
+	"大寒",
+	"立春",
+	"雨水",
+	"惊蛰",
+	"春分",
+	"清明",
+	"谷雨",
+	"立夏",
+	"小满",
+	"芒种",
+	"夏至",
+	"小暑",
+	"大暑",
+	"立秋",
+	"处暑",
+	"白露",
+	"秋分",
+	"寒露",
+	"霜降",
+	"立冬",
+	"小雪",
+	"大雪",
 ] as const;
 
 export type SolarTermName = (typeof SOLAR_TERMS)[number];
@@ -46,13 +46,20 @@ export type SolarTermName = (typeof SOLAR_TERMS)[number];
 export type SolarTermBoundary = "term-day" | "term-moment";
 
 function isSolarTermName(name: string): name is SolarTermName {
-  return (SOLAR_TERMS as readonly string[]).includes(name);
+	return (SOLAR_TERMS as readonly string[]).includes(name);
 }
 
 /** `clock` 所在的节气。 */
 export function solarTermOf(clock: WallClockTime, boundary: SolarTermBoundary): SolarTermName {
-  const time = SolarTime.fromYmdHms(clock.year, clock.month, clock.day, clock.hour, clock.minute, clock.second);
-  const name = (boundary === "term-day" ? time.getSolarDay().getTerm() : time.getTerm()).getName();
-  if (!isSolarTermName(name)) throw new Error(`tyme4ts 给了不认识的节气名：${name}`);
-  return name;
+	const time = SolarTime.fromYmdHms(
+		clock.year,
+		clock.month,
+		clock.day,
+		clock.hour,
+		clock.minute,
+		clock.second,
+	);
+	const name = (boundary === "term-day" ? time.getSolarDay().getTerm() : time.getTerm()).getName();
+	if (!isSolarTermName(name)) throw new Error(`tyme4ts 给了不认识的节气名：${name}`);
+	return name;
 }

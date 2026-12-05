@@ -5,5 +5,9 @@
 export { BirthInputError } from "./birth-input-error.ts";
 export { initTimezoneData, resolveBirthInstant, wallClockAt } from "./birth-instant.ts";
 export type { BirthInstant, WallClockTime } from "./birth-instant.ts";
-export { equationOfTimeSeconds, solarClockOf, sourceRef as trueSolarTimeSourceRef } from "./true-solar-time.ts";
+export {
+	equationOfTimeSeconds,
+	solarClockOf,
+	sourceRef as trueSolarTimeSourceRef,
+} from "./true-solar-time.ts";
 export type { TrueSolarTime } from "./true-solar-time.ts";

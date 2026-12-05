@@ -26,10 +26,12 @@ describe.each(packageDirs)("packages/%s", (dir) => {
     expect(existsSync(join(pkgPath, "README.md"))).toBe(true);
   });
 
-  test("points at this repository and publishes publicly with provenance", () => {
+  // Provenance comes from `npm publish --provenance` in release.yml, not publishConfig:
+  // npm and bun refuse publishConfig.provenance on a local publish (fortune-algo ADR-0005 §3).
+  test("points at this repository and publishes publicly", () => {
     expect(pkg.repository.url).toBe("git+https://github.com/astrozi-ai/iching.git");
     expect(pkg.repository.directory).toBe(`packages/${dir}`);
-    expect(pkg.publishConfig).toEqual({ access: "public", provenance: true });
+    expect(pkg.publishConfig).toEqual({ access: "public" });
   });
 
   test.runIf(EXPORTED.has(dir))("is an export with a source.json for this name and version", () => {
