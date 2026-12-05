@@ -11,27 +11,27 @@
 
 /** 上游对应关系：有对应表就写上游符号名，没有就是 `no_upstream`。 */
 export type TableUpstream =
-  | { readonly kind: "no_upstream"; readonly reason: string }
-  | { readonly kind: "counterpart"; readonly symbol: string; readonly note: string };
+	| { readonly kind: "no_upstream"; readonly reason: string }
+	| { readonly kind: "counterpart"; readonly symbol: string; readonly note: string };
 
 export interface TableSourceRef {
-  /** 来源文献。 */
-  readonly document: string;
-  /** 章节定位，例如 `第四章二`。 */
-  readonly locator: string;
-  /** 这张表在原文里主张什么。 */
-  readonly note: string;
-  /** 上游是否有同一张表。 */
-  readonly upstream: TableUpstream;
+	/** 来源文献。 */
+	readonly document: string;
+	/** 章节定位，例如 `第四章二`。 */
+	readonly locator: string;
+	/** 这张表在原文里主张什么。 */
+	readonly note: string;
+	/** 上游是否有同一张表。 */
+	readonly upstream: TableUpstream;
 }
 
 /** 本仓引用的唯一来源文献名。 */
 export const SOURCE_DOCUMENT = "《八字命稿精要》（做功/触盘八步法）" as const;
 
 export function tableSourceRef(
-  locator: string,
-  note: string,
-  upstream: TableUpstream,
+	locator: string,
+	note: string,
+	upstream: TableUpstream,
 ): TableSourceRef {
-  return { document: SOURCE_DOCUMENT, locator, note, upstream };
+	return { document: SOURCE_DOCUMENT, locator, note, upstream };
 }

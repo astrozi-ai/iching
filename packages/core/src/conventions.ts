@@ -12,9 +12,9 @@ export const calendarSchema = z.enum(["gregorian", "chinese-lunar"]);
  * - `longitude-and-equation-of-time`：经度时差 + 均时差
  */
 export const trueSolarTimePolicySchema = z.enum([
-  "none",
-  "longitude-corrected",
-  "longitude-and-equation-of-time",
+	"none",
+	"longitude-corrected",
+	"longitude-and-equation-of-time",
 ]);
 
 /**
@@ -32,51 +32,57 @@ export const dayBoundaryRuleSchema = z.enum(["zi-hour-23", "midnight-00", "late-
  * - `exact-solar-term-interval`：自算节气间隔，不走 tyme4ts
  */
 export const qiyunMethodSchema = z.enum([
-  "tyme4ts-child-limit",
-  "three-days-one-year",
-  "exact-solar-term-interval",
+	"tyme4ts-child-limit",
+	"three-days-one-year",
+	"exact-solar-term-interval",
 ]);
 
 const ianaTimezone = {
-  /** IANA 时区名，例如 `Asia/Shanghai`。 */
-  timezone: z.string().regex(/^[A-Za-z]+(?:[_+-][A-Za-z0-9]+)*(?:\/[A-Za-z0-9]+(?:[_+-][A-Za-z0-9]+)*)+$/, {
-    error: "timezone must be an IANA zone name such as 'Asia/Shanghai'",
-  }),
+	/** IANA 时区名，例如 `Asia/Shanghai`。 */
+	timezone: z
+		.string()
+		.regex(/^[A-Za-z]+(?:[_+-][A-Za-z0-9]+)*(?:\/[A-Za-z0-9]+(?:[_+-][A-Za-z0-9]+)*)+$/, {
+			error: "timezone must be an IANA zone name such as 'Asia/Shanghai'",
+		}),
 };
 
 // zod 4 `.int()` already rejects unsafe integers; the explicit bounds keep them in the projected JSON Schema.
-const offsetMinutesSchema = z.number().int().min(Number.MIN_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER);
+const offsetMinutesSchema = z
+	.number()
+	.int()
+	.min(Number.MIN_SAFE_INTEGER)
+	.max(Number.MAX_SAFE_INTEGER);
 const fixedOffsets = {
-  utcOffsetMinutes: offsetMinutesSchema,
-  standardOffsetMinutes: offsetMinutesSchema,
+	utcOffsetMinutes: offsetMinutesSchema,
+	standardOffsetMinutes: offsetMinutesSchema,
 };
 
 /** 出生地时区或宿主冻结的总偏移和标准偏移（分钟，UTC 以东为正）。 */
 export type BirthTimezone =
-  | { timezone: string; utcOffsetMinutes?: never; standardOffsetMinutes?: never }
-  | { timezone?: never; utcOffsetMinutes: number; standardOffsetMinutes: number };
+	| { timezone: string; utcOffsetMinutes?: never; standardOffsetMinutes?: never }
+	| { timezone?: never; utcOffsetMinutes: number; standardOffsetMinutes: number };
 
 export const birthTimezoneSchema: z.ZodType<BirthTimezone> = z.union([
-  z.object({ timezone: z.string() }).strict(),
-  z.object(fixedOffsets).strict(),
+	z.object({ timezone: z.string() }).strict(),
+	z.object(fixedOffsets).strict(),
 ]);
 
 const otherConventions = {
-  trueSolarTimePolicy: trueSolarTimePolicySchema,
-  dayBoundaryRule: dayBoundaryRuleSchema,
-  qiyunMethod: qiyunMethodSchema,
+	trueSolarTimePolicy: trueSolarTimePolicySchema,
+	dayBoundaryRule: dayBoundaryRuleSchema,
+	qiyunMethod: qiyunMethodSchema,
 };
 
 export type CalculationConventions = BirthTimezone & {
-  calendar: Calendar;
-  trueSolarTimePolicy: TrueSolarTimePolicy;
-  dayBoundaryRule: DayBoundaryRule;
-  qiyunMethod: QiyunMethod;
+	calendar: Calendar;
+	trueSolarTimePolicy: TrueSolarTimePolicy;
+	dayBoundaryRule: DayBoundaryRule;
+	qiyunMethod: QiyunMethod;
 };
 
 export const calculationConventionsSchema: z.ZodType<CalculationConventions> = z.union([
-  z.object({ calendar: calendarSchema, ...ianaTimezone, ...otherConventions }).strict(),
-  z.object({ calendar: calendarSchema, ...fixedOffsets, ...otherConventions }).strict(),
+	z.object({ calendar: calendarSchema, ...ianaTimezone, ...otherConventions }).strict(),
+	z.object({ calendar: calendarSchema, ...fixedOffsets, ...otherConventions }).strict(),
 ]);
 type Calendar = z.infer<typeof calendarSchema>;
 type TrueSolarTimePolicy = z.infer<typeof trueSolarTimePolicySchema>;
@@ -94,18 +100,23 @@ type QiyunMethod = z.infer<typeof qiyunMethodSchema>;
  * `author_guidance: AstroZi, 2026-11-08`「用户可调整，子初是否换日」).
  */
 export const IMPLEMENTED_CALCULATION_CONVENTIONS = Object.freeze({
-  calendar: Object.freeze(["gregorian"] as const satisfies readonly Calendar[]),
-  trueSolarTimePolicy: Object.freeze([
-    "none",
-    "longitude-corrected",
-    "longitude-and-equation-of-time",
-  ] as const satisfies readonly TrueSolarTimePolicy[]),
-  dayBoundaryRule: Object.freeze(["zi-hour-23", "late-zi-same-day"] as const satisfies readonly DayBoundaryRule[]),
-  qiyunMethod: Object.freeze(["tyme4ts-child-limit"] as const satisfies readonly QiyunMethod[]),
+	calendar: Object.freeze(["gregorian"] as const satisfies readonly Calendar[]),
+	trueSolarTimePolicy: Object.freeze([
+		"none",
+		"longitude-corrected",
+		"longitude-and-equation-of-time",
+	] as const satisfies readonly TrueSolarTimePolicy[]),
+	dayBoundaryRule: Object.freeze([
+		"zi-hour-23",
+		"late-zi-same-day",
+	] as const satisfies readonly DayBoundaryRule[]),
+	qiyunMethod: Object.freeze(["tyme4ts-child-limit"] as const satisfies readonly QiyunMethod[]),
 });
 
 /** 真太阳时策略里本仓库实现了的档：时间层和排盘层都只收这几档。 */
-export type ImplementedTrueSolarTimePolicy = (typeof IMPLEMENTED_CALCULATION_CONVENTIONS.trueSolarTimePolicy)[number];
+export type ImplementedTrueSolarTimePolicy =
+	(typeof IMPLEMENTED_CALCULATION_CONVENTIONS.trueSolarTimePolicy)[number];
 
 /** 换日规则里本仓库实现了的档。 */
-export type ImplementedDayBoundaryRule = (typeof IMPLEMENTED_CALCULATION_CONVENTIONS.dayBoundaryRule)[number];
+export type ImplementedDayBoundaryRule =
+	(typeof IMPLEMENTED_CALCULATION_CONVENTIONS.dayBoundaryRule)[number];

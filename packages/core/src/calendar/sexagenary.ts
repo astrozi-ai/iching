@@ -13,14 +13,14 @@
  *   （地基方案阶段 2）：都读 tyme4ts `SixtyCycleYear`，月以节起（立春起寅月），节气时刻按 tyme4ts 的北京时间。
  */
 import {
-  ChildLimit,
-  EightChar,
-  Gender,
-  LunarSect2EightCharProvider,
-  type SixtyCycle,
-  type SixtyCycleMonth,
-  SixtyCycleYear,
-  SolarTime,
+	ChildLimit,
+	EightChar,
+	Gender,
+	LunarSect2EightCharProvider,
+	type SixtyCycle,
+	type SixtyCycleMonth,
+	SixtyCycleYear,
+	SolarTime,
 } from "tyme4ts";
 import type { ImplementedDayBoundaryRule } from "../conventions.ts";
 import type { BranchName, GenderType, StemName } from "../core-types.ts";
@@ -28,39 +28,39 @@ import type { WallClockTime } from "../time/birth-instant.ts";
 
 /** 一柱干支。 */
 export interface GanZhi {
-  stem: StemName;
-  branch: BranchName;
+	stem: StemName;
+	branch: BranchName;
 }
 
 /** 四柱干支。 */
 export interface FourPillarGanZhi {
-  year: GanZhi;
-  month: GanZhi;
-  day: GanZhi;
-  hour: GanZhi;
+	year: GanZhi;
+	month: GanZhi;
+	day: GanZhi;
+	hour: GanZhi;
 }
 
 function solarTimeOf(time: WallClockTime): SolarTime {
-  return SolarTime.fromYmdHms(time.year, time.month, time.day, time.hour, time.minute, time.second);
+	return SolarTime.fromYmdHms(time.year, time.month, time.day, time.hour, time.minute, time.second);
 }
 
 function wallClockOf(time: SolarTime): WallClockTime {
-  return {
-    year: time.getYear(),
-    month: time.getMonth(),
-    day: time.getDay(),
-    hour: time.getHour(),
-    minute: time.getMinute(),
-    second: time.getSecond(),
-  };
+	return {
+		year: time.getYear(),
+		month: time.getMonth(),
+		day: time.getDay(),
+		hour: time.getHour(),
+		minute: time.getMinute(),
+		second: time.getSecond(),
+	};
 }
 
 /** tyme4ts 的一个干支读成 `GanZhi`（包内共用，不从入口导出）。 */
 export function ganZhiOf(cycle: SixtyCycle): GanZhi {
-  return {
-    stem: cycle.getHeavenStem().getName() as StemName,
-    branch: cycle.getEarthBranch().getName() as BranchName,
-  };
+	return {
+		stem: cycle.getHeavenStem().getName() as StemName,
+		branch: cycle.getEarthBranch().getName() as BranchName,
+	};
 }
 
 /**
@@ -68,7 +68,7 @@ export function ganZhiOf(cycle: SixtyCycle): GanZhi {
  * 排盘包在读时区之前先过这一关。
  */
 export function assertGregorianClock(time: WallClockTime): void {
-  solarTimeOf(time);
+	solarTimeOf(time);
 }
 
 /**
@@ -76,91 +76,100 @@ export function assertGregorianClock(time: WallClockTime): void {
  * `dayHourClock` 是日柱、时柱读的钟面。
  */
 export function fourPillarsOf(
-  solarTermClock: WallClockTime,
-  dayHourClock: WallClockTime,
-  dayBoundaryRule: ImplementedDayBoundaryRule,
+	solarTermClock: WallClockTime,
+	dayHourClock: WallClockTime,
+	dayBoundaryRule: ImplementedDayBoundaryRule,
 ): FourPillarGanZhi {
-  const solarTerm = solarTimeOf(solarTermClock).getLunarHour().getEightChar();
-  const localHour = solarTimeOf(dayHourClock).getLunarHour();
-  const local =
-    dayBoundaryRule === "late-zi-same-day"
-      ? new LunarSect2EightCharProvider().getEightChar(localHour)
-      : localHour.getEightChar();
-  const eightChar = new EightChar(solarTerm.getYear(), solarTerm.getMonth(), local.getDay(), local.getHour());
-  return {
-    year: ganZhiOf(eightChar.getYear()),
-    month: ganZhiOf(eightChar.getMonth()),
-    day: ganZhiOf(eightChar.getDay()),
-    hour: ganZhiOf(eightChar.getHour()),
-  };
+	const solarTerm = solarTimeOf(solarTermClock).getLunarHour().getEightChar();
+	const localHour = solarTimeOf(dayHourClock).getLunarHour();
+	const local =
+		dayBoundaryRule === "late-zi-same-day"
+			? new LunarSect2EightCharProvider().getEightChar(localHour)
+			: localHour.getEightChar();
+	const eightChar = new EightChar(
+		solarTerm.getYear(),
+		solarTerm.getMonth(),
+		local.getDay(),
+		local.getHour(),
+	);
+	return {
+		year: ganZhiOf(eightChar.getYear()),
+		month: ganZhiOf(eightChar.getMonth()),
+		day: ganZhiOf(eightChar.getDay()),
+		hour: ganZhiOf(eightChar.getHour()),
+	};
 }
 
 /** 起运：出生到下一个（顺）或上一个（逆）节的间隔，按 tyme4ts `ChildLimit` 折算。 */
 export interface ChildLimitSpan {
-  forward: boolean;
-  years: number;
-  months: number;
-  days: number;
-  hours: number;
-  minutes: number;
-  /** 折算的起点和终点，钟面与 `solarTermClock` 同一种写法。 */
-  startTime: WallClockTime;
-  endTime: WallClockTime;
+	forward: boolean;
+	years: number;
+	months: number;
+	days: number;
+	hours: number;
+	minutes: number;
+	/** 折算的起点和终点，钟面与 `solarTermClock` 同一种写法。 */
+	startTime: WallClockTime;
+	endTime: WallClockTime;
 }
 
 /** 起运间隔。`solarTermClock` 同 `fourPillarsOf`。 */
 export function childLimitOf(solarTermClock: WallClockTime, gender: GenderType): ChildLimitSpan {
-  const limit = ChildLimit.fromSolarTime(solarTimeOf(solarTermClock), gender === "male" ? Gender.MAN : Gender.WOMAN);
-  return {
-    forward: limit.isForward(),
-    years: limit.getYearCount(),
-    months: limit.getMonthCount(),
-    days: limit.getDayCount(),
-    hours: limit.getHourCount(),
-    minutes: limit.getMinuteCount(),
-    startTime: wallClockOf(limit.getStartTime()),
-    endTime: wallClockOf(limit.getEndTime()),
-  };
+	const limit = ChildLimit.fromSolarTime(
+		solarTimeOf(solarTermClock),
+		gender === "male" ? Gender.MAN : Gender.WOMAN,
+	);
+	return {
+		forward: limit.isForward(),
+		years: limit.getYearCount(),
+		months: limit.getMonthCount(),
+		days: limit.getDayCount(),
+		hours: limit.getHourCount(),
+		minutes: limit.getMinuteCount(),
+		startTime: wallClockOf(limit.getStartTime()),
+		endTime: wallClockOf(limit.getEndTime()),
+	};
 }
 
 /** 一个干支年里的一个月：以哪个节起、节落在哪天（"M/D"，北京时间）、月柱干支。 */
 export interface MonthPillar extends GanZhi {
-  /** 1 起：1 是寅月（立春起），12 是丑月（小寒起，落在下一个公历年）。 */
-  month: number;
-  /** 起这个月的节，例如 `立春`。 */
-  solarTerm: string;
-  /** 节那天的公历月日，`M/D`。 */
-  dateStr: string;
+	/** 1 起：1 是寅月（立春起），12 是丑月（小寒起，落在下一个公历年）。 */
+	month: number;
+	/** 起这个月的节，例如 `立春`。 */
+	solarTerm: string;
+	/** 节那天的公历月日，`M/D`。 */
+	dateStr: string;
 }
 
 /** tyme4ts 收的年份范围；范围外不换算、不夹取。 */
 function sixtyCycleYearOf(year: number): SixtyCycleYear {
-  if (!Number.isInteger(year) || year < 1 || year > 9999) {
-    throw new RangeError(`干支年份必须是 1-9999 的整数，收到 ${year}`);
-  }
-  return SixtyCycleYear.fromYear(year);
+	if (!Number.isInteger(year) || year < 1 || year > 9999) {
+		throw new RangeError(`干支年份必须是 1-9999 的整数，收到 ${year}`);
+	}
+	return SixtyCycleYear.fromYear(year);
 }
 
 /** 公历年 `year` 所标的干支年（立春起的那一年）的干支，例如 2008 → 戊子。 */
 export function yearGanZhiOf(year: number): GanZhi {
-  return ganZhiOf(sixtyCycleYearOf(year).getSixtyCycle());
+	return ganZhiOf(sixtyCycleYearOf(year).getSixtyCycle());
 }
 
 function monthPillarOf(month: SixtyCycleMonth, index: number): MonthPillar {
-  const day = month.getFirstDay().getSolarDay();
-  const term = day.getTerm();
-  if (!term.isJie()) throw new Error(`tyme4ts 给的 ${month.getName()} 首日不是节：${term.getName()}`);
-  return {
-    ...ganZhiOf(month.getSixtyCycle()),
-    month: index + 1,
-    solarTerm: term.getName(),
-    dateStr: `${day.getMonth()}/${day.getDay()}`,
-  };
+	const day = month.getFirstDay().getSolarDay();
+	const term = day.getTerm();
+	if (!term.isJie())
+		throw new Error(`tyme4ts 给的 ${month.getName()} 首日不是节：${term.getName()}`);
+	return {
+		...ganZhiOf(month.getSixtyCycle()),
+		month: index + 1,
+		solarTerm: term.getName(),
+		dateStr: `${day.getMonth()}/${day.getDay()}`,
+	};
 }
 
 /** 干支年 `year` 的十二个流月，寅月起：每月的节、节日和月柱，同一个 tyme4ts 月对象给出。 */
 export function monthPillarsOf(year: number): MonthPillar[] {
-  const months = sixtyCycleYearOf(year).getMonths();
-  if (months.length !== 12) throw new Error(`tyme4ts 给 ${year} 年 ${months.length} 个月，不是 12`);
-  return months.map(monthPillarOf);
+	const months = sixtyCycleYearOf(year).getMonths();
+	if (months.length !== 12) throw new Error(`tyme4ts 给 ${year} 年 ${months.length} 个月，不是 12`);
+	return months.map(monthPillarOf);
 }

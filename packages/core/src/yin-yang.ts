@@ -13,35 +13,38 @@ import type { BranchName, StemName, YinYangType } from "./core-types.ts";
 import { tableSourceRef, type TableSourceRef } from "./source-ref.ts";
 
 export const YIN_YANG_SOURCE: TableSourceRef = tableSourceRef(
-  "第一章二",
-  "干支各分阴阳：天干甲丙戊庚壬为阳，地支子寅辰午申戌为阳，其余为阴。",
-  {
-    kind: "counterpart",
-    symbol: "chart/constants.ts YANG_STEMS / YIN_STEMS / YANG_BRANCHES / YIN_BRANCHES",
-    note: "成员划分与上游四个数组逐字相同；本表只是把数组投影成查询表。",
-  },
+	"第一章二",
+	"干支各分阴阳：天干甲丙戊庚壬为阳，地支子寅辰午申戌为阳，其余为阴。",
+	{
+		kind: "counterpart",
+		symbol: "chart/constants.ts YANG_STEMS / YIN_STEMS / YANG_BRANCHES / YIN_BRANCHES",
+		note: "成员划分与上游四个数组逐字相同；本表只是把数组投影成查询表。",
+	},
 );
 
-function buildYinYang<T extends string>(all: readonly T[], yang: readonly T[]): Record<T, YinYangType> {
-  const out = {} as Record<T, YinYangType>;
-  for (const item of all) out[item] = yang.includes(item) ? "阳" : "阴";
-  return out;
+function buildYinYang<T extends string>(
+	all: readonly T[],
+	yang: readonly T[],
+): Record<T, YinYangType> {
+	const out = {} as Record<T, YinYangType>;
+	for (const item of all) out[item] = yang.includes(item) ? "阳" : "阴";
+	return out;
 }
 
 export const STEM_YIN_YANG: Readonly<Record<StemName, YinYangType>> = buildYinYang(
-  STEMS as readonly StemName[],
-  YANG_STEMS as readonly StemName[],
+	STEMS as readonly StemName[],
+	YANG_STEMS as readonly StemName[],
 );
 
 export const BRANCH_YIN_YANG: Readonly<Record<BranchName, YinYangType>> = buildYinYang(
-  BRANCHES as readonly BranchName[],
-  YANG_BRANCHES as readonly BranchName[],
+	BRANCHES as readonly BranchName[],
+	YANG_BRANCHES as readonly BranchName[],
 );
 
 export function stemYinYang(stem: StemName): YinYangType {
-  return STEM_YIN_YANG[stem];
+	return STEM_YIN_YANG[stem];
 }
 
 export function branchYinYang(branch: BranchName): YinYangType {
-  return BRANCH_YIN_YANG[branch];
+	return BRANCH_YIN_YANG[branch];
 }
