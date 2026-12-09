@@ -1,6 +1,6 @@
 {
   "name": "@iching/core",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Shared primitives for Chinese metaphysics: stems and branches (干支), five phases (五行), calendar and four pillars, birth moments and true solar time.",
   "keywords": [
     "chinese-calendar",
@@ -13,7 +13,7 @@
     "五行",
     "节气"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -34,7 +34,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json"

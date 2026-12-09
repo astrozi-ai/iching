@@ -94,4 +94,4 @@ This package is generated from a private source repository and published from he
 
 ## License · 许可
 
-MIT © 2026 [AstroZi](https://astrozi.ai)
+Apache-2.0 © 2026 [AstroZi](https://astrozi.ai)
