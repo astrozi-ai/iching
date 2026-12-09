@@ -11,6 +11,8 @@
  * - 起运用 tyme4ts `ChildLimit`（`IMPLEMENTED_CALCULATION_CONVENTIONS.qiyunMethod`）。
  * - 年干支与流月（`yearGanZhiOf`、`monthPillarsOf`）自 astrozi-ai/bazi `packages/bazi/src/paipan/calendar.ts` 迁入
  *   （地基方案阶段 2）：都读 tyme4ts `SixtyCycleYear`，月以节起（立春起寅月），节气时刻按 tyme4ts 的北京时间。
+ * - 流月的节日在 1900–2240 年读 `./month-term-days.ts`：那张表由 tyme4ts 原样导出，`--check` 核对漂移；表外年份照旧
+ *   现算（fortune-algo #651）。月柱干支两种情况都读 tyme4ts。
  */
 import {
 	ChildLimit,
@@ -25,6 +27,8 @@ import {
 import type { ImplementedDayBoundaryRule } from "../conventions.ts";
 import type { BranchName, GenderType, StemName } from "../core-types.ts";
 import type { WallClockTime } from "../time/birth-instant.ts";
+import { monthTermDaysOf } from "./month-term-days.ts";
+import { SOLAR_TERMS } from "./solar-term.ts";
 
 /** 一柱干支。 */
 export interface GanZhi {
@@ -154,7 +158,7 @@ export function yearGanZhiOf(year: number): GanZhi {
 	return ganZhiOf(sixtyCycleYearOf(year).getSixtyCycle());
 }
 
-function monthPillarOf(month: SixtyCycleMonth, index: number): MonthPillar {
+function computedMonthPillarOf(month: SixtyCycleMonth, index: number): MonthPillar {
 	const day = month.getFirstDay().getSolarDay();
 	const term = day.getTerm();
 	if (!term.isJie())
@@ -167,9 +171,49 @@ function monthPillarOf(month: SixtyCycleMonth, index: number): MonthPillar {
 	};
 }
 
-/** 干支年 `year` 的十二个流月，寅月起：每月的节、节日和月柱，同一个 tyme4ts 月对象给出。 */
-export function monthPillarsOf(year: number): MonthPillar[] {
+/**
+ * 每个月起月的节落在的公历月，寅月起：立春 2 月 … 大雪 12 月，小寒在次年 1 月。只用于表内年份，
+ * 生成脚本逐年核对过（`open/core/scripts/generate-month-term-days.ts`）。
+ */
+export const JIE_GREGORIAN_MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1] as const;
+
+/** 第 `index` 个月（0 = 寅月）起月的节：tyme4ts 的节气序号 `3 + 2 × index`（冬至为 0），与 `getFirstDay` 同一个序号。 */
+export function jieOfMonth(index: number): string {
+	const name = SOLAR_TERMS[(3 + 2 * index) % SOLAR_TERMS.length];
+	if (name === undefined) throw new RangeError(`月序必须是 0-11，收到 ${index}`);
+	return name;
+}
+
+function tabulatedMonthPillarOf(
+	month: SixtyCycleMonth,
+	index: number,
+	days: readonly number[],
+): MonthPillar {
+	const day = days[index];
+	if (day === undefined) throw new Error(`节日表缺第 ${index + 1} 月`);
+	return {
+		...ganZhiOf(month.getSixtyCycle()),
+		month: index + 1,
+		solarTerm: jieOfMonth(index),
+		dateStr: `${JIE_GREGORIAN_MONTHS[index]}/${day}`,
+	};
+}
+
+function monthsOfYear(year: number): SixtyCycleMonth[] {
 	const months = sixtyCycleYearOf(year).getMonths();
 	if (months.length !== 12) throw new Error(`tyme4ts 给 ${year} 年 ${months.length} 个月，不是 12`);
-	return months.map(monthPillarOf);
+	return months;
+}
+
+/** 十二个流月，节日全部由 tyme4ts 现算。节日表由它导出，也拿它核对表。 */
+export function computedMonthPillarsOf(year: number): MonthPillar[] {
+	return monthsOfYear(year).map(computedMonthPillarOf);
+}
+
+/** 干支年 `year` 的十二个流月，寅月起：每月的节、节日和月柱。节日在表内年份读表，表外现算；月柱都读 tyme4ts 的月对象。 */
+export function monthPillarsOf(year: number): MonthPillar[] {
+	const months = monthsOfYear(year);
+	const days = monthTermDaysOf(year);
+	if (days === null) return months.map(computedMonthPillarOf);
+	return months.map((month, index) => tabulatedMonthPillarOf(month, index, days));
 }
