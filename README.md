@@ -9,13 +9,13 @@ Stems and branches (干支), five phases (五行), solar terms (节气) and expl
 | Package | What it does | Status |
 | --- | --- | --- |
 | [`@iching/core`](packages/core) | 干支 · 五行 · 节气 · time conventions | planned |
-| [`@iching/ui`](packages/ui) | NSH TSX components for 命理 apps: wheels, compact fields, page header, theme tokens | planned |
 
 ## Built on iching
 
 | Repository | System |
 | --- | --- |
 | [astrozi-ai/bazi](https://github.com/astrozi-ai/bazi) | BaZi · Four Pillars of Destiny · 八字排盘 |
+| [astrozi-ai/mingli-ui](https://github.com/astrozi-ai/mingli-ui) | NSH components for 命理 apps: charts, boards and birth input |
 | astrozi-ai/ziwei | Zi Wei Dou Shu · 紫微斗数 (later) |
 | astrozi-ai/liuyao | Liu Yao · 六爻 (later) |
 
