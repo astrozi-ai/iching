@@ -13,6 +13,8 @@ export type {
 	YijingInputErrorCode,
 	YijingTableProvenance,
 	YijingTableStatus,
+	YijingTextAttribution,
+	YijingTextField,
 } from "./types.ts";
 export { YijingInputError } from "./types.ts";
 export {
@@ -37,5 +39,6 @@ export {
 	hexagramTextByName,
 	hexagramTextByNumber,
 } from "./hexagram-texts.ts";
+export { yijingTextAttribution } from "./attributions.ts";
 export { hexagramByName } from "./lookup.ts";
 export { YIJING_TABLE_PROVENANCE } from "./provenance.ts";

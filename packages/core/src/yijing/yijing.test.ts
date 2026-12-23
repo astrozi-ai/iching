@@ -151,6 +151,68 @@ describe("Feature: @iching/core/yijing classical texts and provenance", () => {
 		);
 	});
 
+	it("Given commentary texts When counting entries Then 小象 aligns with the lines and no hexagram lost its annotations", () => {
+		for (const text of HEXAGRAM_TEXTS) {
+			// 大象一条，其后逐爻一条；乾坤另有用九、用六。
+			expect(text.xiangZhuan, text.name).toHaveLength(text.yaoCi.length + 1);
+			// 上游附带的说明文字（读音、简述、现代释义、文言传栏）原样保留，见 ADR-0005。
+			expect(text.wenYan.length, text.name).toBeGreaterThan(0);
+			for (const note of [text.pronunciation, text.description, text.meaning]) {
+				expect(note, text.name).not.toBe("");
+			}
+		}
+	});
+
+	it("Given passages once missing or corrupted upstream When reading them Then they carry the received text", () => {
+		const kun = hexagramTextByName("坤");
+		expect(kun.guaCi).toBe(
+			"坤，元亨，利牝马之贞。君子有攸往，先迷后得主利。西南得朋，东北丧朋，安贞吉。",
+		);
+		expect(kun.tuanZhuan[0]).toBe("至哉坤元，万物资生，乃顺承天。");
+		expect(kun.xiangZhuan[1]).toBe("履霜坚冰，阴始凝也。驯致其道，至坚冰也。");
+		expect(hexagramTextByName("小畜").yaoCi[4]).toBe("九五，有孚挛如，富以其邻。");
+		expect(hexagramTextByName("贲").xiangZhuan.slice(3)).toEqual([
+			"永贞之吉，终莫之陵也。",
+			"六四，当位疑也。匪寇婚媾，终无尤也。",
+			"六五之吉，有喜也。",
+			"白贲无咎，上得志也。",
+		]);
+		expect(hexagramTextByName("大畜").xiangZhuan[2]).toContain("舆说辐");
+		expect(hexagramTextByName("姤").xiangZhuan[4]).toBe("无鱼之凶，远民也。");
+		expect(hexagramTextByName("丰").xiangZhuan[3]).toBe(
+			"丰其沛，不可大事也。折其右肱，终不可用也。",
+		);
+	});
+
+	it("Given passages with two circulating readings When reading them Then they follow the author's choice", () => {
+		// author_guidance: AstroZi, 2026-12-23（AstroZi #658）；刊本核对见 provenance.ts。
+		expect(hexagramTextByName("晋").yaoCi[0]).toBe("初六：晋如摧如，贞吉。罔孚，裕无咎。");
+		expect(hexagramTextByName("晋").xiangZhuan[3]).toBe("众允之，志上行也。");
+		expect(hexagramTextByName("损").yaoCi[1]).toBe("九二：利贞，征凶。弗损，益之。");
+		expect(hexagramTextByName("损").yaoCi[5]).toBe(
+			"上九：弗损，益之，无咎，贞吉，利有攸往，得臣无家。",
+		);
+		// 井九五保留原文「冽」，「洌」是异文。
+		expect(hexagramTextByName("井").yaoCi[4]).toBe("九五：井冽，寒泉食。");
+		expect(hexagramTextByName("小过").guaCi).toContain("不宜上，宜下，大吉。");
+		expect(hexagramTextByName("小过").tuanZhuan.join("")).toContain("不宜上，宜下，大吉，");
+		expect(hexagramTextByName("既济").xiangZhuan[0]).toBe("水在火上，既济。君子以思患而豫防之。");
+	});
+
+	it("Given every hexagram When asking where its texts come from Then only 经传 and the 文言 of 乾坤 count as original", () => {
+		for (const { number, name } of HEXAGRAM_TEXTS) {
+			for (const field of ["guaCi", "yaoCi", "tuanZhuan", "xiangZhuan"] as const) {
+				expect(yijing.yijingTextAttribution(number, field).kind, name).toBe("original");
+			}
+			for (const field of ["pronunciation", "description", "meaning"] as const) {
+				expect(yijing.yijingTextAttribution(number, field).kind, name).toBe("annotation");
+			}
+			expect(yijing.yijingTextAttribution(number, "wenYan").kind, name).toBe(
+				number <= 2 ? "original" : "annotation",
+			);
+		}
+	});
+
 	it("Given YIJING_TABLE_PROVENANCE When auditing exports Then every table is listed and unresolved", () => {
 		const isTable = (key: string) => /^[A-Z][A-Z0-9_]+$/.test(key);
 		const exportedTables = Object.keys(yijing).filter(
