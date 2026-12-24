@@ -61,9 +61,9 @@ export interface HexagramText {
 	readonly title: string;
 	/** 卦结构说明，如“乾下乾上”。 */
 	readonly subtitle: string;
-	/** 读音说明（上游取自易学网，Apache-2.0 可发布性待核，见 #591）。 */
+	/** 读音说明（后人所写，不是原著；上游注明取自易学网，原样发布，见 ADR-0005）。 */
 	readonly pronunciation: string;
-	/** 简要描述（上游取自易学网，Apache-2.0 可发布性待核，见 #591）。 */
+	/** 简要描述（后人所写，不是原著；上游注明取自易学网，原样发布，见 ADR-0005）。 */
 	readonly description: string;
 	/** 卦辞。 */
 	readonly guaCi: string;
@@ -71,14 +71,32 @@ export interface HexagramText {
 	readonly yaoCi: readonly string[];
 	/** 彖传。 */
 	readonly tuanZhuan: readonly string[];
-	/** 象传。 */
+	/** 象传：第一条是大象，其后依爻位逐爻一条，乾坤末条为用九、用六。 */
 	readonly xiangZhuan: readonly string[];
-	/** 文言传（迁入数据中其余卦亦含上游说明句，见 provenance.ts）。 */
+	/** 乾、坤是《文言》原文；其余 62 卦是上游附带的说明句，不是原著，用 `yijingTextAttribution` 区分。 */
 	readonly wenYan: readonly string[];
-	/** 现代释义（上游取自易学网，Apache-2.0 可发布性待核，见 #591）。 */
+	/** 现代释义（后人所写，不是原著；上游注明取自易学网，原样发布，见 ADR-0005）。 */
 	readonly meaning: string;
 	/** 上游来源 URL。 */
 	readonly sourceUrl?: string;
+}
+
+/** 经传数据里带文字的栏目。 */
+export type YijingTextField =
+	| "guaCi"
+	| "yaoCi"
+	| "tuanZhuan"
+	| "xiangZhuan"
+	| "wenYan"
+	| "pronunciation"
+	| "description"
+	| "meaning";
+
+/** 一栏文字的来历：`original` 是《周易》经传原文，`annotation` 是后人的说明或释义。 */
+export interface YijingTextAttribution {
+	readonly kind: "original" | "annotation";
+	readonly author: string;
+	readonly source: string;
 }
 
 export type YijingTableStatus = "sourced" | "unresolved" | "contested";

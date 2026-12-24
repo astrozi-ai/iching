@@ -32,6 +32,6 @@ export const YIJING_TABLE_PROVENANCE: readonly YijingTableProvenance[] = Object.
 		rule: "六十四卦卦辞、爻辞、彖传、象传、文言传，以及上游附带的读音、简述与现代释义。",
 		symbols: Object.freeze(["HEXAGRAM_TEXTS", "HEXAGRAM_TEXT_BY_NUMBER"]),
 		status: "unresolved" as const,
-		note: "经传原文属《周易》，迁自 @iching/liuyao（上游注明取自易学网 eee-learning.com）。读音、简述、现代释义（pronunciation、description、meaning）及部分非乾坤卦的文言传说明句能否随 Apache-2.0 公开发布待核，见 #591。symbol 统一改为 Unicode 六十四卦卦符（U+4DC0..U+4DFF），修正上游乾坤仅单经卦符、部分卦上下颠倒且需/讼同为 ☰☵ 的问题。",
+		note: "经传原文属《周易》，迁自 @iching/liuyao（上游注明取自易学网 eee-learning.com）。读音、简述、现代释义（pronunciation、description、meaning）及非乾坤卦的文言传说明句原样保留并公开发布（#591、ADR-0005，author_guidance: AstroZi, 2026-12-23）。坤卦缺文、乾坤《文言》缺文与小畜、贲、姤、丰的错字串文已逐句对五种刊本影印改正（四部丛刊景宋王弼注、宋刊八行本《周易注疏》、阮刻《周易注疏》、四库本《伊川易传》、荟要本《周易本义》），原文待钉进仓库。晋初六与六三小象、损九二与上九、小过卦辞与彖传的断句，照作者选定的读法；既济大象作「豫防」，所核刊本影印五种作「豫」，只有四库《原本周易本义》作「預」（author_guidance: AstroZi, 2026-12-23，AstroZi #658）。井九五「井冽」保留原文：四部丛刊景宋本、宋刊八行本作「冽」；阮刻、四库本《伊川易传》、荟要本《周易本义》与《经典释文》作「洌」，属异文（author_guidance: AstroZi, 2026-12-23）。大畜九二「舆说辐」保留原文：五种刊本作「輹」，《经典释文》记「或作輻」，属异文。symbol 统一改为 Unicode 六十四卦卦符（U+4DC0..U+4DFF），修正上游乾坤仅单经卦符、部分卦上下颠倒且需/讼同为 ☰☵ 的问题。",
 	}),
 ]);

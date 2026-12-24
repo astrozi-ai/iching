@@ -1,3 +1,4 @@
+import { yijingTextAttribution } from "../attributions.ts";
 import { hexagramTextByNumber } from "../hexagram-texts.ts";
 import { HEXAGRAMS, hexagramByNumber } from "../hexagrams.ts";
 import { TRIGRAMS } from "../trigrams.ts";
@@ -82,6 +83,16 @@ export function buildHexagramDetailView(number: number): HexagramDetailView {
 			wenYan: Object.freeze([...text.wenYan]),
 			meaning: text.meaning,
 			sourceUrl: text.sourceUrl ?? null,
+			attributions: Object.freeze({
+				guaCi: yijingTextAttribution(hex.number, "guaCi"),
+				yaoCi: yijingTextAttribution(hex.number, "yaoCi"),
+				tuanZhuan: yijingTextAttribution(hex.number, "tuanZhuan"),
+				xiangZhuan: yijingTextAttribution(hex.number, "xiangZhuan"),
+				wenYan: yijingTextAttribution(hex.number, "wenYan"),
+				pronunciation: yijingTextAttribution(hex.number, "pronunciation"),
+				description: yijingTextAttribution(hex.number, "description"),
+				meaning: yijingTextAttribution(hex.number, "meaning"),
+			}),
 		}),
 	});
 }

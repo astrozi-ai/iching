@@ -1,7 +1,13 @@
 /**
  * `@iching/core/yijing/view` 的纯 JSON 视图类型。
  */
-import type { LineValue, TrigramId, YijingElement } from "../types.ts";
+import type {
+	LineValue,
+	TrigramId,
+	YijingElement,
+	YijingTextAttribution,
+	YijingTextField,
+} from "../types.ts";
 
 export const YIJING_VIEW_VERSION = 1 as const;
 
@@ -54,6 +60,8 @@ export interface HexagramDetailTextsView {
 	readonly wenYan: readonly string[];
 	readonly meaning: string;
 	readonly sourceUrl: string | null;
+	/** 每一栏是原著还是后人的说明，出自哪里。 */
+	readonly attributions: Readonly<Record<YijingTextField, YijingTextAttribution>>;
 }
 
 export interface HexagramDetailView {

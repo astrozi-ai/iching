@@ -1,0 +1,642 @@
+{
+	"1乾": {
+		"guaCi": "baa4a4b4462bb200",
+		"yaoCi": "d59cd5ea4900907f",
+		"tuanZhuan": "f649a002eae0350e",
+		"xiangZhuan": "0dac58f415bc012a",
+		"wenYan": "e59d9040dd52e102",
+		"pronunciation": "f0969128e7ba1db1",
+		"description": "f3aa666ca944a423",
+		"meaning": "6cd76bbf7c010d43"
+	},
+	"2坤": {
+		"guaCi": "1088ca133f08c5f3",
+		"yaoCi": "d7c2f5c800e8f796",
+		"tuanZhuan": "a1a2c488cb12a973",
+		"xiangZhuan": "79d93085484845fe",
+		"wenYan": "69009b34b64833bb",
+		"pronunciation": "4387a3899c5520d4",
+		"description": "be42e40f06534511",
+		"meaning": "29c21f6dbcec5cbc"
+	},
+	"3屯": {
+		"guaCi": "59fc2310c3a60475",
+		"yaoCi": "52cf1dbfa8dd0d1d",
+		"tuanZhuan": "267c2e28dc419189",
+		"xiangZhuan": "29dfca1e82e09008",
+		"wenYan": "ec6298c1a7f363c4",
+		"pronunciation": "472c5f4c573ab6ee",
+		"description": "de4d190031339fa1",
+		"meaning": "12360cbfeb57c596"
+	},
+	"4蒙": {
+		"guaCi": "5596ba1e228e22d1",
+		"yaoCi": "5c76618f6058118b",
+		"tuanZhuan": "61cde8bf6f2e1e2e",
+		"xiangZhuan": "034fb1572b869920",
+		"wenYan": "763c0963dd3b140a",
+		"pronunciation": "a9eaae6a3a2a8513",
+		"description": "37d7ee7e21333871",
+		"meaning": "f3bdfef4c9acd1cb"
+	},
+	"5需": {
+		"guaCi": "b470763f3a4310e7",
+		"yaoCi": "45e39a76eae232c6",
+		"tuanZhuan": "948edc7c20f8243b",
+		"xiangZhuan": "ba229e4452878344",
+		"wenYan": "a7867716d986d35f",
+		"pronunciation": "1beb6183efd7a03d",
+		"description": "e8a8d0dfe0354259",
+		"meaning": "93fb14dee8e5617b"
+	},
+	"6讼": {
+		"guaCi": "93683fa15e70af93",
+		"yaoCi": "cf5753d07dd3e165",
+		"tuanZhuan": "a7cd81a706918549",
+		"xiangZhuan": "a2d2857975d28177",
+		"wenYan": "f017d2edd94a8a62",
+		"pronunciation": "728aad676484bb26",
+		"description": "3a8f8b0578c474aa",
+		"meaning": "837a23a202b40c04"
+	},
+	"7师": {
+		"guaCi": "210555eeaff372de",
+		"yaoCi": "46df64dc5d6c2a2e",
+		"tuanZhuan": "fd4fafdea53dd230",
+		"xiangZhuan": "e3bece741626547d",
+		"wenYan": "e4e30d9c1b08bea2",
+		"pronunciation": "442c20abeafe1280",
+		"description": "8d7bfb91569ca1ae",
+		"meaning": "5798a9b38a8fa4d0"
+	},
+	"8比": {
+		"guaCi": "cf0161fa38db6a1c",
+		"yaoCi": "cda141c85599ce33",
+		"tuanZhuan": "46e46221b7f0344e",
+		"xiangZhuan": "065fd1b752b90e1e",
+		"wenYan": "97e9a0b121333033",
+		"pronunciation": "088cdd26881a16d4",
+		"description": "8493142a9baf112a",
+		"meaning": "3303f3787a75e740"
+	},
+	"9小畜": {
+		"guaCi": "35e93afaa876e750",
+		"yaoCi": "8490fad5cd0a8fa2",
+		"tuanZhuan": "d20133a0de23930f",
+		"xiangZhuan": "e89f23d1789046ee",
+		"wenYan": "9fe88b1bdbbb1f06",
+		"pronunciation": "709c09288b471e2f",
+		"description": "70e978e9e9891c86",
+		"meaning": "85de28638b969796"
+	},
+	"10履": {
+		"guaCi": "1cdafa77fe688f40",
+		"yaoCi": "28e7b662dc195c93",
+		"tuanZhuan": "d480651e44b4296b",
+		"xiangZhuan": "a6e41c351f803d08",
+		"wenYan": "a2429b841fae5ded",
+		"pronunciation": "73930d5aff229ae9",
+		"description": "4a3facf3467b48e2",
+		"meaning": "c902a96d059bfb09"
+	},
+	"11泰": {
+		"guaCi": "d9079e3c4b7a40ae",
+		"yaoCi": "7b0456058c7026bf",
+		"tuanZhuan": "06b5ef9dcdefb771",
+		"xiangZhuan": "f282605f06d13e06",
+		"wenYan": "f8c451a4b0acbef0",
+		"pronunciation": "0a8b09a77d65fa4f",
+		"description": "0f69c9e420f1705c",
+		"meaning": "40949d8e3a832774"
+	},
+	"12否": {
+		"guaCi": "fdee228b38e833cf",
+		"yaoCi": "98c68ced1e885096",
+		"tuanZhuan": "b4f52afb7da27dd1",
+		"xiangZhuan": "2f0265560fb76d68",
+		"wenYan": "6ddc2657d11ad764",
+		"pronunciation": "0ee01496418ae75f",
+		"description": "c4d14eda60e87109",
+		"meaning": "8f090293518f15df"
+	},
+	"13同人": {
+		"guaCi": "83e1cf48fe44d735",
+		"yaoCi": "8ab187b95bce15a7",
+		"tuanZhuan": "159dcc85c6238e16",
+		"xiangZhuan": "dafe6a6edb4079e0",
+		"wenYan": "f4f12100b0c59ed0",
+		"pronunciation": "c4ef358c559099ad",
+		"description": "297ebda14de9dd33",
+		"meaning": "b1589c3b1600fa2d"
+	},
+	"14大有": {
+		"guaCi": "f6f4c54148c10f96",
+		"yaoCi": "8aa9d1fc316ee54a",
+		"tuanZhuan": "3fec845f2d02211b",
+		"xiangZhuan": "7ecf2f4a6baf9922",
+		"wenYan": "696180092701f9f8",
+		"pronunciation": "8c2c94ca153874fb",
+		"description": "c5b9c4f8ae4f83a7",
+		"meaning": "d1075134ff223f4b"
+	},
+	"15谦": {
+		"guaCi": "e4aa73dac04b2b48",
+		"yaoCi": "459355c0d9e63baf",
+		"tuanZhuan": "34a18bbdbafe472b",
+		"xiangZhuan": "b793ad457247dd53",
+		"wenYan": "eeb34dfd3bfc9986",
+		"pronunciation": "fc9cf3f424a91052",
+		"description": "d7842d61ee683d0d",
+		"meaning": "b30a71a8a8c3c933"
+	},
+	"16豫": {
+		"guaCi": "3859c99d3e76a725",
+		"yaoCi": "a73f77ddf23ef564",
+		"tuanZhuan": "96fcc935d6f7fbea",
+		"xiangZhuan": "79aea9f90c247dd6",
+		"wenYan": "675f0b88e75cd16f",
+		"pronunciation": "125608f1b585297c",
+		"description": "1f37362f3899e93f",
+		"meaning": "60f9056508f36e46"
+	},
+	"17随": {
+		"guaCi": "c627e166c8eb01b2",
+		"yaoCi": "2b0b0d1193412c4f",
+		"tuanZhuan": "2c4695742a837013",
+		"xiangZhuan": "492112fa6702cd7d",
+		"wenYan": "a494a9827a9bd0e9",
+		"pronunciation": "b390a239c92ad368",
+		"description": "720e043a4f93f68b",
+		"meaning": "79560fbbd3d9ef38"
+	},
+	"18蛊": {
+		"guaCi": "4bfcfb706b5bb924",
+		"yaoCi": "129642d6bf9dfaac",
+		"tuanZhuan": "413cf64b141152e4",
+		"xiangZhuan": "fdc1f0c9683fb83e",
+		"wenYan": "69f96935fa4cb9ab",
+		"pronunciation": "59f786c018333971",
+		"description": "9f2471ec524457f0",
+		"meaning": "146960b404d8bd30"
+	},
+	"19临": {
+		"guaCi": "21531e8c7f1a367c",
+		"yaoCi": "390e5d86a08bfd0d",
+		"tuanZhuan": "fc39a15bb3caa76b",
+		"xiangZhuan": "52c769e092461f53",
+		"wenYan": "5c3b9d8d2e952ca1",
+		"pronunciation": "a5f3e69e60505767",
+		"description": "5fc13340a5cccbc8",
+		"meaning": "2a83cf01843a3b38"
+	},
+	"20观": {
+		"guaCi": "f17a20eaed8e6aa1",
+		"yaoCi": "aa85c0c7c6fe2d40",
+		"tuanZhuan": "1632f2147078991d",
+		"xiangZhuan": "3d98e66437466337",
+		"wenYan": "ac797f4067475b7f",
+		"pronunciation": "add079f6d2fbfb67",
+		"description": "2a9a7af7f06c3b3d",
+		"meaning": "a741bbe2a8b4c85c"
+	},
+	"21噬嗑": {
+		"guaCi": "f2d778df1e208ba6",
+		"yaoCi": "e2fb40cd5f00de26",
+		"tuanZhuan": "6d4edae5f97447eb",
+		"xiangZhuan": "9a31d60add6b06d2",
+		"wenYan": "697a8f6f65d844ea",
+		"pronunciation": "a0f9b99db5ab72e1",
+		"description": "a743ffda0dcc0895",
+		"meaning": "24f44662196ff35f"
+	},
+	"22贲": {
+		"guaCi": "74c579faad369826",
+		"yaoCi": "77660f4ee434d06a",
+		"tuanZhuan": "b4cb3262f68b95b8",
+		"xiangZhuan": "59ccffe55bbf7f7e",
+		"wenYan": "cb8e57ab8e07fd60",
+		"pronunciation": "d8a6d608940236fd",
+		"description": "cddaf8c38e071cc1",
+		"meaning": "64f626d1d99269bf"
+	},
+	"23剥": {
+		"guaCi": "fc356e28aef42770",
+		"yaoCi": "6de4d06da3ec3568",
+		"tuanZhuan": "e92ae5be86ba1b32",
+		"xiangZhuan": "b7194dab58c2cf12",
+		"wenYan": "2395952bd31a2cf8",
+		"pronunciation": "8b0c8888ed59e7a0",
+		"description": "a9537a5005ca3356",
+		"meaning": "027311cca497c65f"
+	},
+	"24复": {
+		"guaCi": "f080df4b1031f0f4",
+		"yaoCi": "69f66f99c8d8ca56",
+		"tuanZhuan": "65c420ea64425ed7",
+		"xiangZhuan": "bbfbc7bf94981d6c",
+		"wenYan": "b03766d954aa540c",
+		"pronunciation": "6bfba184cc73b9d1",
+		"description": "dbed5e37303824e0",
+		"meaning": "7722633525c3f853"
+	},
+	"25无妄": {
+		"guaCi": "a9fed0685488eb0f",
+		"yaoCi": "b11c1cb928263286",
+		"tuanZhuan": "08c9d66bc766b8a1",
+		"xiangZhuan": "2bab4742bb541736",
+		"wenYan": "3c035f7fa872def2",
+		"pronunciation": "ca472bed11a586f4",
+		"description": "bf6e55f5eb93fa63",
+		"meaning": "f02bdbb97fee62a7"
+	},
+	"26大畜": {
+		"guaCi": "29fc2e69a9fb5853",
+		"yaoCi": "f58198166ba7c183",
+		"tuanZhuan": "fefdad4505ea5f90",
+		"xiangZhuan": "a6bf323ed3595153",
+		"wenYan": "2d49f66d7e488a23",
+		"pronunciation": "9322a1a609e2557f",
+		"description": "4000185801ee4162",
+		"meaning": "13d8aa6571e327f1"
+	},
+	"27颐": {
+		"guaCi": "33606463faf9f366",
+		"yaoCi": "530d5d04464693cf",
+		"tuanZhuan": "ff20556da0f990f4",
+		"xiangZhuan": "568890208dc7a02a",
+		"wenYan": "657bd6a2da8d760e",
+		"pronunciation": "65f3505d591d1bb0",
+		"description": "bd1d061aef43161a",
+		"meaning": "774864bb209775aa"
+	},
+	"28大过": {
+		"guaCi": "b3e7d0b4e3df912e",
+		"yaoCi": "b66a1ebbf19cd823",
+		"tuanZhuan": "a1877b117b7ebd9c",
+		"xiangZhuan": "982b80aa79e85dbb",
+		"wenYan": "4300d6d138631018",
+		"pronunciation": "5902def1bbd71393",
+		"description": "f30561862249a856",
+		"meaning": "3689248d0af11229"
+	},
+	"29坎": {
+		"guaCi": "e4c186009bf0f99d",
+		"yaoCi": "0a2fd9aa23359117",
+		"tuanZhuan": "2f5120f94af2f82b",
+		"xiangZhuan": "f289499d2c317e3b",
+		"wenYan": "a7ef6e847bd35508",
+		"pronunciation": "4bbc53fbe87c0362",
+		"description": "f57ff0e01dfd6598",
+		"meaning": "c3a60fd562855529"
+	},
+	"30离": {
+		"guaCi": "bf8452f58cd236c3",
+		"yaoCi": "fb4f597e5d42add0",
+		"tuanZhuan": "a1e95ed3bed8906c",
+		"xiangZhuan": "c8c982d3438f71f5",
+		"wenYan": "bd111286ef7e98fe",
+		"pronunciation": "823c2b4b1284ffed",
+		"description": "d852375eec67bf48",
+		"meaning": "401f942b8d6ecb58"
+	},
+	"31咸": {
+		"guaCi": "d8fe4e3c4ae926ba",
+		"yaoCi": "b920adbbcac3610a",
+		"tuanZhuan": "02260b4f34df98f1",
+		"xiangZhuan": "f76630480f1b758e",
+		"wenYan": "bc21f3104f6bfc88",
+		"pronunciation": "9901a786a55ed649",
+		"description": "dc53fff8e7859e8e",
+		"meaning": "1aafebf817cfcb53"
+	},
+	"32恒": {
+		"guaCi": "ccccf352e2c38b08",
+		"yaoCi": "2f784abc841c6fcb",
+		"tuanZhuan": "3021abb549ea9bce",
+		"xiangZhuan": "c131dd5c735c435e",
+		"wenYan": "0efaa88319a4f6e6",
+		"pronunciation": "5d9def447a515620",
+		"description": "36b3e1b5b596c651",
+		"meaning": "391c5f454525c5b9"
+	},
+	"33遯": {
+		"guaCi": "e5cef638c95023a9",
+		"yaoCi": "40852746502bec78",
+		"tuanZhuan": "91f85fe623d1a8e3",
+		"xiangZhuan": "5831b408390c9ea0",
+		"wenYan": "b0e0b6640aea8cd4",
+		"pronunciation": "11beab84b4a8bc0a",
+		"description": "fdc5a401f50ea647",
+		"meaning": "a660266261e8664e"
+	},
+	"34大壮": {
+		"guaCi": "c6d4f510debfbad5",
+		"yaoCi": "fb5864dd27f395ed",
+		"tuanZhuan": "dd7227c454462bef",
+		"xiangZhuan": "22cbfb747554aade",
+		"wenYan": "fd152f7a7f9ef319",
+		"pronunciation": "b826d2e8689b4f46",
+		"description": "a89267737e46c605",
+		"meaning": "346736450fc2ca49"
+	},
+	"35晋": {
+		"guaCi": "3d585b4c75602816",
+		"yaoCi": "4c756aece8497a14",
+		"tuanZhuan": "8e9c320008b3be71",
+		"xiangZhuan": "4539bafecf029d70",
+		"wenYan": "69e85b2af4de46d1",
+		"pronunciation": "d3e8bc71159ddbe5",
+		"description": "86867a9db1cd342a",
+		"meaning": "6e776c6ab9ec3eb7"
+	},
+	"36明夷": {
+		"guaCi": "b0cdbaed1460af7e",
+		"yaoCi": "09f098f230d3630b",
+		"tuanZhuan": "b8fc364de4e43adf",
+		"xiangZhuan": "b86e6ec34ea067c9",
+		"wenYan": "30eef0669ee353cd",
+		"pronunciation": "5ded2f561099f6fb",
+		"description": "95fae4d30cdb5b69",
+		"meaning": "c7f6845c5f3114b0"
+	},
+	"37家人": {
+		"guaCi": "497eb4cc1446e9d7",
+		"yaoCi": "7eb8a9be327292e5",
+		"tuanZhuan": "64008ca249d007dd",
+		"xiangZhuan": "e7a910efe1391fc3",
+		"wenYan": "158bc8772ae45a47",
+		"pronunciation": "abbdb966de3fd9b2",
+		"description": "2b42b2b9c5581521",
+		"meaning": "84cf0666abcf7657"
+	},
+	"38睽": {
+		"guaCi": "b14aefaeed0da814",
+		"yaoCi": "d9f7c09133e372bc",
+		"tuanZhuan": "a8060eb03b9b381a",
+		"xiangZhuan": "b39b3288419344f6",
+		"wenYan": "366d763dc0dd6dd8",
+		"pronunciation": "4c5a62587463943c",
+		"description": "3e5985d1dd440044",
+		"meaning": "35d74c40a8ebf2f1"
+	},
+	"39蹇": {
+		"guaCi": "0c55492ad46c285a",
+		"yaoCi": "1675cab79f8ddd00",
+		"tuanZhuan": "30e1b3968ce31f95",
+		"xiangZhuan": "a79c6dacb5aeeafa",
+		"wenYan": "314434325d313995",
+		"pronunciation": "9b1bcd1eab73c3a8",
+		"description": "84ea3f6d074561ba",
+		"meaning": "5cc4cfa1c6ec8b86"
+	},
+	"40解": {
+		"guaCi": "991a98320a946bac",
+		"yaoCi": "fa37913a976321c0",
+		"tuanZhuan": "bfcd3d4d7402b60d",
+		"xiangZhuan": "27849d68ae160421",
+		"wenYan": "8ac6a89771412b31",
+		"pronunciation": "19cdb1c9414a0cb2",
+		"description": "29031113ccd4938c",
+		"meaning": "7a2e96ddf5f85b9a"
+	},
+	"41损": {
+		"guaCi": "896dbc74b84a0f94",
+		"yaoCi": "9493360d15c879dc",
+		"tuanZhuan": "bbc895d0a11162a2",
+		"xiangZhuan": "d15c7e465d778c02",
+		"wenYan": "bd7f7b0e5ebaaddc",
+		"pronunciation": "5fddfc8830b06a0f",
+		"description": "7f62b50c4f021234",
+		"meaning": "776297ba289c2ac6"
+	},
+	"42益": {
+		"guaCi": "de32872be2999a4b",
+		"yaoCi": "c6ddc6b38a4631aa",
+		"tuanZhuan": "fa47460739d3b6ba",
+		"xiangZhuan": "0b29b9487622309b",
+		"wenYan": "b6e9082dbdabafec",
+		"pronunciation": "d1a12a359d9fbacc",
+		"description": "09813c07b8a1dc4d",
+		"meaning": "98dd6c9d0dc756a6"
+	},
+	"43夬": {
+		"guaCi": "06a781220ed5e705",
+		"yaoCi": "f661294b7a6ead1a",
+		"tuanZhuan": "47800d80413fb3de",
+		"xiangZhuan": "807e6325ad7cad10",
+		"wenYan": "024bc9947b05f3f2",
+		"pronunciation": "2433f39a1270b67d",
+		"description": "468c220f9ae26a29",
+		"meaning": "7cb5564569a809d1"
+	},
+	"44姤": {
+		"guaCi": "4b76c9f6abe89de0",
+		"yaoCi": "e9bf11e417227d50",
+		"tuanZhuan": "7dfcec7b328c1c48",
+		"xiangZhuan": "4c036563fad6c063",
+		"wenYan": "eb7ba9b1173c52e2",
+		"pronunciation": "c5ca7df16a869eb4",
+		"description": "cccc9f6f498c91ec",
+		"meaning": "45664747ef5bfb60"
+	},
+	"45萃": {
+		"guaCi": "0a9ebd11a3ad3282",
+		"yaoCi": "43951e3e6ee549df",
+		"tuanZhuan": "f569b6dd282c40aa",
+		"xiangZhuan": "082bf87d77e57a12",
+		"wenYan": "e67904357c40e205",
+		"pronunciation": "b43267cb37e9b6df",
+		"description": "b3fe2fd16784e469",
+		"meaning": "87fadeb0e4f1d99d"
+	},
+	"46升": {
+		"guaCi": "78a7eb1bc17bd08a",
+		"yaoCi": "0dcbd5c0a938f52a",
+		"tuanZhuan": "6fea345f187816af",
+		"xiangZhuan": "f063e1d10470bc3b",
+		"wenYan": "4fc8fdeb3582bbd5",
+		"pronunciation": "e708fa9453d22a6a",
+		"description": "678b2db9cdef8f0e",
+		"meaning": "ed16df67dcced50b"
+	},
+	"47困": {
+		"guaCi": "ff683b6791560d06",
+		"yaoCi": "584f6a6766735c17",
+		"tuanZhuan": "55150cbb4b313f97",
+		"xiangZhuan": "4cf1b0c00711e823",
+		"wenYan": "e7e8253822e086ce",
+		"pronunciation": "5990f22a05b92cec",
+		"description": "eae96befa7c2e57e",
+		"meaning": "bb811667f6e640a0"
+	},
+	"48井": {
+		"guaCi": "77955088c4f7f8a1",
+		"yaoCi": "804ad76932f898d3",
+		"tuanZhuan": "b6bb5dcbf573f353",
+		"xiangZhuan": "8e3f5d0190569e09",
+		"wenYan": "e63c82e6124e4946",
+		"pronunciation": "cefaf2b23a4f2d7c",
+		"description": "ab65c8d45eca4764",
+		"meaning": "3003b56345089c78"
+	},
+	"49革": {
+		"guaCi": "633dcaa40c1faa3e",
+		"yaoCi": "fce420d4bbbc8812",
+		"tuanZhuan": "2b2d280c05128c9a",
+		"xiangZhuan": "b1499a59401c6327",
+		"wenYan": "7adb25ffab7a2327",
+		"pronunciation": "ec9148108f690cd3",
+		"description": "6887e00d04705b22",
+		"meaning": "0e60c53d529e388b"
+	},
+	"50鼎": {
+		"guaCi": "d8380d06d9574bf2",
+		"yaoCi": "020ebf04955ab782",
+		"tuanZhuan": "11aed14d71464a9e",
+		"xiangZhuan": "7596ba0e3c6dc477",
+		"wenYan": "c452551b04e76b8a",
+		"pronunciation": "f36bb381e592325b",
+		"description": "48bbac1e0a0dd203",
+		"meaning": "8edb6df8d67a0da0"
+	},
+	"51震": {
+		"guaCi": "8a70f531e795fe1f",
+		"yaoCi": "8b3f5b00ff3aca67",
+		"tuanZhuan": "c85bae8fcbdb68ab",
+		"xiangZhuan": "00aaac24c3dcf3d2",
+		"wenYan": "f663a767609838ff",
+		"pronunciation": "f97294d90f49ead9",
+		"description": "7796ae4d796502d0",
+		"meaning": "eefdeb9e47557c99"
+	},
+	"52艮": {
+		"guaCi": "8ab68fb3067c580d",
+		"yaoCi": "c105aa88f1bdeb5c",
+		"tuanZhuan": "b4e4cdd084497106",
+		"xiangZhuan": "228784af700ab75e",
+		"wenYan": "b2fde785f218312a",
+		"pronunciation": "47b01b5c467cd1f8",
+		"description": "68bd688b8cd99c8a",
+		"meaning": "fb83e15d75784597"
+	},
+	"53渐": {
+		"guaCi": "d7593ffe2859d4f0",
+		"yaoCi": "fbea45cfb2d9038e",
+		"tuanZhuan": "6c40178c68ae7040",
+		"xiangZhuan": "f21f50ca94a5bdcf",
+		"wenYan": "9c299af5b8544050",
+		"pronunciation": "e0e93bb8cb02129c",
+		"description": "54ccae5312f921a5",
+		"meaning": "71eee07187394320"
+	},
+	"54归妹": {
+		"guaCi": "8bed12d60e5d7ff4",
+		"yaoCi": "b2c654e0dda21c91",
+		"tuanZhuan": "010b65d1481f6cfb",
+		"xiangZhuan": "6fba5c2940754bc9",
+		"wenYan": "1acc924bf808bf15",
+		"pronunciation": "772bca1d080865c1",
+		"description": "dae172bab0754399",
+		"meaning": "0e20bd55de7401ae"
+	},
+	"55丰": {
+		"guaCi": "16eb797f68d58748",
+		"yaoCi": "92ea7624c8b16e1c",
+		"tuanZhuan": "daf165d6a78a7458",
+		"xiangZhuan": "15f9374a2c06aef1",
+		"wenYan": "d748140268f3ce69",
+		"pronunciation": "698fc5e0f6354ace",
+		"description": "cb503fafdcc23ade",
+		"meaning": "c8585408435df12f"
+	},
+	"56旅": {
+		"guaCi": "fb603ce199f46c02",
+		"yaoCi": "42c40a3d7f95cdae",
+		"tuanZhuan": "539a01b0803df755",
+		"xiangZhuan": "e23ba71e70d09d55",
+		"wenYan": "b8b0e5c6cb50ddcb",
+		"pronunciation": "a6fa05afaaeab8b9",
+		"description": "e1620a7345be87db",
+		"meaning": "0321fbba7e6c8cbf"
+	},
+	"57巽": {
+		"guaCi": "281c3bb3027c25e6",
+		"yaoCi": "7e11a9291fa75c46",
+		"tuanZhuan": "56bf706ddb51404d",
+		"xiangZhuan": "22297b3f52cc967c",
+		"wenYan": "3a8a410477b62257",
+		"pronunciation": "4d9b025319aa8e83",
+		"description": "6d822beddc360da7",
+		"meaning": "4dc2fc767f9ef96f"
+	},
+	"58兑": {
+		"guaCi": "857ea6b8e18d1e1e",
+		"yaoCi": "ac389adcf00db7d3",
+		"tuanZhuan": "f88ba423929c053a",
+		"xiangZhuan": "c9b3f427d5acae71",
+		"wenYan": "072157bf7ac25afc",
+		"pronunciation": "83eae130c327f81d",
+		"description": "e8c9a2c0d4c192ec",
+		"meaning": "828e4c32a5018dc3"
+	},
+	"59涣": {
+		"guaCi": "eddd89300d964575",
+		"yaoCi": "3aeb0573746f89d1",
+		"tuanZhuan": "1471245238e7f5a5",
+		"xiangZhuan": "d666556804efafdf",
+		"wenYan": "a1a0de2dfec24329",
+		"pronunciation": "e0a81e81e129e8e4",
+		"description": "efd262f8b849232e",
+		"meaning": "b3f5930b4d3d717f"
+	},
+	"60节": {
+		"guaCi": "0fbb4fee9f4ba9a2",
+		"yaoCi": "f33db5997098b372",
+		"tuanZhuan": "69065a4b926c0675",
+		"xiangZhuan": "ffb41dc645362d1a",
+		"wenYan": "246429fb45c42b30",
+		"pronunciation": "ef9dbea58226cd6f",
+		"description": "928555f3fa7f921a",
+		"meaning": "c458a92117e9f23f"
+	},
+	"61中孚": {
+		"guaCi": "9d0330168023f78a",
+		"yaoCi": "c9f9df71fb8ab415",
+		"tuanZhuan": "1b926e702eb09afe",
+		"xiangZhuan": "36c7422b988db3f6",
+		"wenYan": "f66be2b71ae68a41",
+		"pronunciation": "044d6f0da2060cf2",
+		"description": "a39763a9b3c23018",
+		"meaning": "46096243e7b574d9"
+	},
+	"62小过": {
+		"guaCi": "cac88f5ff7f2f216",
+		"yaoCi": "3f0af11396334659",
+		"tuanZhuan": "710e71a0be07d578",
+		"xiangZhuan": "62a84866ea815eef",
+		"wenYan": "6aca9f094b8986af",
+		"pronunciation": "5073ce29097f11d7",
+		"description": "9e9e00f6a94569fa",
+		"meaning": "bd8dd026ec71f96d"
+	},
+	"63既济": {
+		"guaCi": "85cbb828a88199ab",
+		"yaoCi": "774c465b757ccef8",
+		"tuanZhuan": "6b8ed78657b5ca70",
+		"xiangZhuan": "9ce60401a49fc9ab",
+		"wenYan": "ebd2db154e96dd6b",
+		"pronunciation": "911e5bc4e8d2049b",
+		"description": "03113cc90c414f5a",
+		"meaning": "77d39c0cec21d5f0"
+	},
+	"64未济": {
+		"guaCi": "dbdd593bc6265258",
+		"yaoCi": "aff478453d23ff18",
+		"tuanZhuan": "de7c4d41453c5699",
+		"xiangZhuan": "aebaf73d82c13651",
+		"wenYan": "6fb3845bc57d9400",
+		"pronunciation": "ab9a0471ff8554f0",
+		"description": "59f4ce60449f3bcb",
+		"meaning": "ffc1eaa4eea6c502"
+	}
+}
